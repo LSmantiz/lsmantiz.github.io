@@ -24,10 +24,8 @@ website:
       #       href: posts.qmd#category=event      
       #     - text: Contact
       #       href: contact.qmd       
-      - text: Research
-        href: posts.qmd#category=paper
-      - text: Data Vis Gallery
-        href: gallery.qmd
+      - text: About
+        href: about.qmd
 #        menu:
           # - text: List of Publications
           #   href: publications.qmd
@@ -35,6 +33,10 @@ website:
           #   
           # - text: Grants
           #   href: projects.qmd                                
+      - text: Research
+        href: posts.qmd
+      - text: Data vis gallery
+        href: gallery.qmd
       # - text: Teaching # Comment the Teaching part out to remove the Teaching page
       #   href: teaching.qmd
       # - text: Outreach
@@ -61,7 +63,7 @@ website:
   
   page-footer: 
     left: "Lasare Samartzidis &copy; <script>document.write(new Date().getFullYear())</script>" 
-    center: "Build on [Quarto Academic Website Template](https://github.com/drganghe/quarto-academic-website-template) adapted by [Dr. Gang He](http://drganghe.github.io)"
+    center: "Built on the [Quarto Academic Website Template](https://github.com/drganghe/quarto-academic-website-template) adapted by [Dr. Gang He](http://drganghe.github.io) · Redesigned in collaboration with [Claude Code](https://claude.com/claude-code)"
     right:  
       - icon: github
         href: https://github.com/LSmantiz
@@ -100,7 +102,8 @@ bibliography: references.bib  # Add references.bib to the root folder to enable 
 format:
   html:
     theme: cosmo
-    css: styles.css
+    mainfont: Inter
+    css: [styles.css, season.css]
     toc: true
     footnotes-hover: true
     code-copy: true
@@ -114,4 +117,5 @@ format:
     include-in-header: 
       - "files/includes/_academic.qmd"
       - "files/includes/_umami.qmd"
+      - "files/includes/_season.html"
 

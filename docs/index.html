@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Lasare Samartzidis">
-<meta name="description" content="Defended PhD in Economics — Data Science, Machine Learning, LLMs. Research projects, code, and interactive visualizations.">
+<meta name="description" content="Economist working on complexity, regional development and sustainability with data science, machine learning and LLMs. Research, code and interactive visualizations.">
 
 <title>Lasare Samartzidis</title>
 <style>
@@ -44,15 +44,14 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-fdb435121371ae85705fc7a7a1ce04ac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-c3ee23601e2ab4dac63c16e321f40925.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/academicons-1.9.2/all.css" rel="stylesheet">
-<link href="site_libs/quarto-contrib/academicons-1.9.2/size.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -82,21 +81,20 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-recent-posts .list');
+    const listingTargetEl = window.document.querySelector('#listing-post-data .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
     }
 
     const options = {
-      valueNames: ['listing-image','listing-date','listing-title','listing-subtitle',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-file-modified-sort'] }],
-      page: 3,
-    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-title","listing-author","listing-date","listing-image","listing-description"],
+      valueNames: ['listing-title','listing-date','listing-subtitle','listing-description','listing-categories','listing-topics','listing-methods','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      
+      searchColumns: ["listing-project","listing-description-meta","listing-author-meta","listing-website","listing-bibliography","listing-format","listing-engines","listing-language","listing-draft-mode","listing-freeze","listing-title-block-banner","listing-title","listing-description","listing-date","listing-subtitle","listing-author","listing-categories","listing-topics","listing-methods","listing-image","listing-citation","listing-google-scholar","listing-path","listing-outputHref","listing-date-modified","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-csl","listing-fig-dpi","listing-toc","listing-css","listing-resources"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-recent-posts'] = new List('listing-recent-posts', options);
+    window['quarto-listings']['listing-post-data'] = new List('listing-post-data', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -139,6 +137,34 @@ https://badge.dimensions.ai/
 
 <script type="text/javascript" src="//cdn.plu.mx/widget-popup.js"></script>
 <script defer="" src="https://cloud.umami.is/script.js" data-website-id="901d87be-18f7-438d-a166-7351b9044576"></script>
+<!-- Seasonal palette (colorcombinations.org) + Inter. Runs in <head> so pages never flash the wrong colours.
+     Preview another season with ?season=spring|summer|autumn|winter in the URL. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>
+(function () {
+  var P = {
+    spring: { n: 'Spring Green & Ink',          pri: '#a7c957', acc: '#1c1c1c', bg: '#f8f4e9', ink: '#1c1c1c', mix: '100%', link: '#526a04' },
+    summer: { n: 'Valerian Yellow & Pale Blue', pri: '#dccb6e', acc: '#88b9c4', bg: '#f8f4e9', ink: '#2b2b2b', mix: '55%', link: '#716300' },
+    autumn: { n: 'Kite Brown & Gold',           pri: '#8a5a3b', acc: '#d4af37', bg: '#f8f4e9', ink: '#2b2b2b', mix: '55%', link: '#8a5633' },
+    winter: { n: 'Wisteria & Indigo',           pri: '#b5a6c9', acc: '#1c3d5a', bg: '#f4eee0', ink: '#1c2633', mix: '100%', link: '#68587b' }
+  };
+  var m = new Date().getMonth();
+  var k = (m < 2 || m === 11) ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn';
+  var q = /[?&]season=(spring|summer|autumn|winter)\b/.exec(location.search);
+  if (q) k = q[1];
+  var p = P[k], r = document.documentElement;
+  r.setAttribute('data-season', k);
+  r.style.setProperty('--pri', p.pri);
+  r.style.setProperty('--acc', p.acc);
+  r.style.setProperty('--bg', p.bg);
+  r.style.setProperty('--ink', p.ink);
+  r.style.setProperty('--accmix', p.mix);
+  r.style.setProperty('--link', p.link);
+  window.SEASON = { key: k, name: p.n };
+})();
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -171,17 +197,16 @@ window.Quarto = {
 </script>
 
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="season.css">
 <meta property="og:title" content="Lasare Samartzidis">
-<meta property="og:description" content="Defended PhD in Economics, previously IOER | Data Science • Data Visualization • Machine Learning • Large Language Models">
 <meta property="og:image" content="https://lsmantiz.github.io/files/images/me.JPG">
 <meta property="og:site_name" content="Lasare Samartzidis">
 <meta name="twitter:title" content="Lasare Samartzidis">
-<meta name="twitter:description" content="Defended PhD in Economics, previously IOER | Data Science • Data Visualization • Machine Learning • Large Language Models">
 <meta name="twitter:image" content="https://lsmantiz.github.io/files/images/me.JPG">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -199,12 +224,16 @@ window.Quarto = {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link" href="./posts.html#category=paper"> 
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./posts.html"> 
 <span class="menu-text">Research</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./gallery.html"> 
-<span class="menu-text">Data Vis Gallery</span></a>
+<span class="menu-text">Data vis gallery</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -239,161 +268,69 @@ window.Quarto = {
     </nav>
 </header>
 <!-- content -->
-<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    
 <!-- main -->
-<main class="content column-page" id="quarto-document-content">
 
 
 
 
-<div class="quarto-about-trestles column-page">
-  <div class="about-entity">
-    <img src="files/images/me.JPG" class="about-image
-  rounded " style="width: 70%;">
-<header id="title-block-header" class="quarto-title-block default">
-<div class="quarto-title">
-<h1 class="title">Lasare Samartzidis</h1>
-<p class="subtitle lead">Defended PhD in Economics, previously <a href="https://www.ioer.de/">IOER</a> | Data Science • Data Visualization • Machine Learning • Large Language Models</p>
-</div>
-<div class="quarto-title-meta column-page">
-  </div>
-</header>
-    <div class="about-links">
-  <a href="https://bsky.app/profile/lsmantiz.bsky.social" class="about-link" rel="" target="_blank">
-    <i class="bi bi-bsky"></i>
-     <span class="about-link-text">Bluesky</span>
-  </a>
-  <a href="https://orcid.org/0000-0001-5685-8485" class="about-link" rel="" target="_blank">
-     <span class="about-link-text"><i class="ai  ai-orcid"></i> 0000-0001-5685-8485</span>
-  </a>
-  <a href="https://scholar.google.com/citations?user=yYTJkbcAAAAJ&amp;hl=de&amp;oi=sra" class="about-link" rel="" target="_blank">
-     <span class="about-link-text"><i class="ai  ai-google-scholar"></i> Google Scholar</span>
-  </a>
-</div>
-  </div>
-  <div class="about-contents"><div id="hero-heading">
-<p>Hi, I’m Lasare — a researcher in Complexity and Ecological Economics with a PhD in Economics from TU Dresden. I have a passion for clear, meaningful, and reproducible insights. My research applies data science, visualization, machine learning, and large language models to economic questions, and I’m always interested in what new methods can add.</p>
-<p>I enjoy tackling complex questions with code, but what excites me most is making the results easy to understand and useful for others. Whether it’s through interactive dashboards, geospatial analysis, an insightful chart, or simply well documented code, I aim to create tools and visuals that speak to both technical and non-technical audiences.</p>
-<p>I work across R and Python, with SQL and dbt for data pipelines. I’ve built tested, version-controlled workflows where the reproducibility is enforced by the code rather than asserted in a README — most recently <a href="./posts/wellbeing-pipeline/index.html">rebuilding the data preparation behind one of my papers</a> as a pipeline that runs in CI on every commit.</p>
-<p>Beyond the technical side, I love sharing ideas, collaborating across disciplines, and presenting my work. I’ve spoken at 18 international and national conferences and workshops and worked with teams at Leibniz, WIG2, and Fraunhofer. These experiences have shown me how important clear communication and openness are in making research impactful. Have a look at my <a href="./posts.html">research</a> and drop me an <script type="text/javascript">
-<!--
-h='&#x77;&#x65;&#98;&#46;&#100;&#x65;';a='&#64;';n='&#108;&#x61;&#x73;&#x61;&#114;&#x65;';e=n+a+h;
-document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x65;&#x6d;&#x61;&#x69;&#108;'+'<\/'+'a'+'>');
-// -->
-</script><noscript>email (lasare at web dot de)</noscript>. I’m always happy to collaborate.</p>
-<section id="experience" class="level2">
-<h2 data-anchor-id="experience">Experience</h2>
-<ul>
-<li><p><strong>Leibniz Institute of Ecological Urban &amp; Regional Development, Dresden</strong><br>
-Doctoral Researcher, 2020-2026<br>
-Scientific Coordinator – Leibniz Lab Systemic Sustainability, 2024-2026<br>
-Scientific Coordinator – Leibniz Research Network Earth &amp; Societies, 2023–2024</p></li>
-<li><p><strong>WIG2 – Scientific Institute for Health Economics and Health System Research, Leipzig</strong><br>
-Researcher, 2022–2023</p></li>
-<li><p><strong>Fraunhofer Center for International Management and Knowledge Economy IMW – Center for Economics of Materials (CEM), Halle (Saale)</strong><br>
-Researcher, 2019–2021</p></li>
-</ul>
-</section>
-<section id="education" class="level2">
-<h2 data-anchor-id="education">Education</h2>
-<ul>
-<li><p><strong>PhD, Economics, defended July 2026, magna cum laude</strong><br>
-TU Dresden &amp; Leibniz Institute of Ecological Urban &amp; Regional Development, Dresden</p></li>
-<li><p><strong>Master of Science, Economics, 2019</strong><br>
-Kiel University</p></li>
-<li><p><strong>Erasmus Semester, 2017</strong><br>
-Lisbon School of Economics &amp; Management</p></li>
-<li><p><strong>Bachelor of Science, Business &amp; Economics, 2014</strong><br>
-Friedrich Schiller University Jena</p></li>
-</ul>
-</section>
-</div></div>
-</div>
+<canvas id="home-bg" aria-hidden="true"></canvas>
+<div id="home">
+  <header class="intro">
+    <h1>Economic questions, worked through with data</h1>
+    <p>I research complexity, regional development and sustainability, using network analysis, machine learning and large language models.</p>
+    <div class="cta"><a href="gallery.html">See the data vis gallery</a><a href="about.html">About me</a></div>
+  </header>
 
-<!-- Delete the following section and delete corresponding lines in the yaml part to remove the recent posts -->
-<section id="recent-posts" class="level2">
-<h2 data-anchor-id="recent-posts">Recent Posts</h2>
-<p>Check out the latest &nbsp;<a href="./posts.html#category=paper">Papers</a>&nbsp;, &nbsp;<a href="./posts.html#category=project">Projects</a>&nbsp;, and &nbsp;<a href="./posts.html">More »</a></p>
-<div id="listing-recent-posts" class="quarto-listing quarto-listing-container-grid">
-<div class="list grid quarto-listing-cols-3">
-<div class="g-col-1" data-index="0" data-categories="cHJvamVjdCUyQ2NvZGU=" data-listing-date-sort="1788991200000" data-listing-file-modified-sort="1789037427454" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="530">
-<a href="./posts/wellbeing-pipeline/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/wellbeing-pipeline/lineage.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Rebuilding a published study as a tested data pipeline
-</h5>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Sep 10, 2026
+  <section class="home-main" id="work">
+    <div class="glass">
+      <div class="mx"><div class="mxgrid" id="mxgrid"></div></div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="side glass">
+      <div class="sh"><h2 id="sel">Latest work</h2><button id="clr" hidden="">Show all</button></div>
+      <ol id="list"></ol>
+      <a class="more" id="more" href="posts.html">All posts →</a>
+    </div>
+  </section>
+
+  <section class="home-gallery glass" id="gallery">
+    <div class="gh"><h2>Data vis gallery</h2><a href="gallery.html">Open the full gallery →</a></div>
+    <div class="thumbs">
+      <a href="posts/abm-landscape/index.html"><img src="files/images/thumbs/abm.jpg" alt="" loading="lazy"><span>Mapping macroeconomic agent-based models</span></a>
+      <a href="posts/phd-overview/index.html"><img src="files/images/thumbs/phd.jpg" alt="" loading="lazy"><span>Sustainable regional development</span></a>
+      <a href="posts/regional-synchronisation/index.html"><img src="files/images/thumbs/sync.jpg" alt="" loading="lazy"><span>Synchronisation of regional development</span></a>
+      <a href="posts/llm-systematic-review/index.html"><img src="files/images/thumbs/llm.jpg" alt="" loading="lazy"><span>LLM-assisted systematic review</span></a>
+      <a href="posts/production-networks-labor-share/index.html"><img src="files/images/thumbs/net.jpg" alt="" loading="lazy"><span>Production networks and the labor share</span></a>
+      <a href="posts/wellbeing-ml/index.html"><img src="files/images/thumbs/wb.jpg" alt="" loading="lazy"><span>Regional well-being with interpretable ML</span></a>
+      <a href="posts/econ-interactive-tool/index.html"><img src="files/images/thumbs/tool.jpg" alt="" loading="lazy"><span>Interactive teaching tool</span></a>
+    </div>
+  </section>
+  <p class="season" id="season"></p>
 </div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="1" data-categories="dGVhY2hpbmclMkNpbnRlcmFjdGl2ZSUyQ3Byb2plY3Q=" data-listing-date-sort="1783720800000" data-listing-file-modified-sort="1792504523614" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="179">
-<a href="./posts/econ-interactive-tool/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/econ-interactive-tool/overview.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Interactive teaching tool: Efficiency wages, markets &amp; tax incidence
-</h5>
-<div class="card-subtitle listing-subtitle">
-<em>Leveraging generative AI for teaching</em>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Jul 11, 2026
-</div>
-</div>
-</div>
-</div></a>
-</div>
-<div class="g-col-1" data-index="2" data-categories="cGFwZXI=" data-listing-date-sort="1760392800000" data-listing-file-modified-sort="1774437628251" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="259">
-<a href="./posts/phd-overview/index.html" class="quarto-grid-link">
-<div class="quarto-grid-item card h-100 card-left">
-<p class="card-img-top">
-<img loading="lazy" src="./posts/phd-overview/overview.png" class="thumbnail-image card-img" style="height: 150px;">
-</p>
-<div class="card-body post-contents">
-<h5 class="no-anchor card-title listing-title">
-Sustainable regional development - A complexity economics analysis
-</h5>
-<div class="card-subtitle listing-subtitle">
-<em>PhD overview article</em>
-</div>
-<div class="card-attribution card-text-small end">
-<div class="listing-date">
-Oct 14, 2025
-</div>
-</div>
-</div>
-</div></a>
-</div>
+<div id="listing-post-data" class="quarto-listing quarto-listing-container-custom">
+<div id="post-data-json" hidden="" data-json="%5B%7B%22title%22%3A%22Mapping%20macroeconomic%20agent-based%20models%22%2C%22date%22%3A%22Dec%202026%22%2C%22subtitle%22%3A%22*A%20literature%20map%20built%20with%20an%20AI%20research%20assistant%20and%20a%20Scopus%20search*%22%2C%22description%22%3A%22How%20macro%20ABMs%20grew%20from%201950s%20microsimulation%20to%20data-driven%20central-bank%20models%3A%20an%20interactive%20family%20network%20of%2084%20works%2C%20built%20with%20AI-assisted%20citation%20tracing%20and%20a%20Scopus%20search.%22%2C%22categories%22%3A%5B%22project%22%2C%22interactive%22%5D%2C%22topics%22%3A%5B%22complexity%22%2C%22sustainability%22%5D%2C%22methods%22%3A%5B%22agent-based-models%22%2C%22llms%22%2C%22interactive-vis%22%5D%2C%22path%22%3A%22%2Fposts%2Fabm-landscape%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Rebuilding%20a%20published%20study%20as%20a%20tested%20data%20pipeline%22%2C%22date%22%3A%22Sep%202026%22%2C%22description%22%3A%22OECD%20regional%20well-being%3A%20dbt%2C%20DuckDB%20and%20scikit-learn%2C%20with%20the%20test%20suite%20finding%20four%20data%20errors%20the%20original%20resolved%20silently%22%2C%22categories%22%3A%5B%22project%22%2C%22code%22%5D%2C%22topics%22%3A%5B%22well-being%22%5D%2C%22methods%22%3A%5B%22data-pipelines%22%2C%22machine-learning%22%5D%2C%22path%22%3A%22%2Fposts%2Fwellbeing-pipeline%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Interactive%20teaching%20tool%3A%20Efficiency%20wages%2C%20markets%20%26%20tax%20incidence%22%2C%22date%22%3A%22Jul%202026%22%2C%22subtitle%22%3A%22*Leveraging%20generative%20AI%20for%20teaching*%22%2C%22description%22%3A%22A%20self-contained%20interactive%20economics%20visualization%20(vanilla%20JS%20%2B%20canvas)%2C%20built%20with%20generative%20AI%20for%20introductory%20economics%20teaching%20%E2%80%94%20explore%20the%20model%20with%20sliders%2C%20no%20installation%20needed.%22%2C%22categories%22%3A%5B%22teaching%22%2C%22interactive%22%2C%22project%22%5D%2C%22topics%22%3A%5B%22teaching%22%5D%2C%22methods%22%3A%5B%22interactive-vis%22%2C%22llms%22%5D%2C%22path%22%3A%22%2Fposts%2Fecon-interactive-tool%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Sustainable%20regional%20development%20-%20A%20complexity%20economics%20analysis%22%2C%22date%22%3A%22Oct%202025%22%2C%22subtitle%22%3A%22*PhD%20overview%20article*%22%2C%22description%22%3A%22How%20to%20address%20sustainability%20transformation%20research%20with%20complexity%20economics%3F%22%2C%22categories%22%3A%5B%22paper%22%5D%2C%22topics%22%3A%5B%22complexity%22%2C%22regional-development%22%2C%22sustainability%22%5D%2C%22methods%22%3A%5B%22network-analysis%22%2C%22machine-learning%22%2C%22agent-based-models%22%5D%2C%22path%22%3A%22%2Fposts%2Fphd-overview%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Are%20Macroeconomic%20Agent-Based%20Models%20ready%20for%20post-growth%20policies%3F%20-%20A%20systematic%20review%20with%20large%20language%20models%22%2C%22date%22%3A%22Oct%202025%22%2C%22subtitle%22%3A%22*Manuscript%20currently%20prepared*%22%2C%22description%22%3A%22How%20can%20we%20leverage%20LLMs%20for%20systematic%20model%20reviews%3F%22%2C%22categories%22%3A%5B%22paper%22%5D%2C%22topics%22%3A%5B%22sustainability%22%2C%22complexity%22%5D%2C%22methods%22%3A%5B%22llms%22%2C%22agent-based-models%22%2C%22data-pipelines%22%5D%2C%22path%22%3A%22%2Fposts%2Fllm-systematic-review%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Production%20networks%2C%20input%20specificity%2C%20and%20the%20labor%20share%22%2C%22date%22%3A%22Aug%202025%22%2C%22subtitle%22%3A%22*Under%20Review*%22%2C%22description%22%3A%22What%20can%20we%20learn%20from%20production%20networks%20for%20regional%20inequality%3F%22%2C%22categories%22%3A%5B%22paper%22%5D%2C%22topics%22%3A%5B%22production-networks%22%2C%22regional-development%22%5D%2C%22methods%22%3A%5B%22network-analysis%22%5D%2C%22path%22%3A%22%2Fposts%2Fproduction-networks-labor-share%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Synchronisation%20of%20regional%20development%20-%20the%20role%20of%20clusters%20in%20the%20regional%20production%20network%22%2C%22date%22%3A%22Aug%202025%22%2C%22subtitle%22%3A%22*Spatial%20Economic%20Analysis*%22%2C%22description%22%3A%22Do%20we%20need%20to%20adjust%20our%20understanding%20of%20regional%20development%3F%22%2C%22categories%22%3A%5B%22paper%22%5D%2C%22topics%22%3A%5B%22regional-development%22%2C%22production-networks%22%2C%22complexity%22%5D%2C%22methods%22%3A%5B%22network-analysis%22%5D%2C%22path%22%3A%22%2Fposts%2Fregional-synchronisation%2Findex.qmd%22%7D%2C%7B%22title%22%3A%22Gender%20and%20age%20matter!%20Identifying%20important%20predictors%20for%20subjective%20well-being%20using%20machine%20learning%20methods%22%2C%22date%22%3A%22Jun%202025%22%2C%22subtitle%22%3A%22*Social%20Indicators%20Research*%22%2C%22description%22%3A%22How%20can%20we%20derive%20hypotheses%20for%20complex%20adaptive%20systems%3F%22%2C%22categories%22%3A%5B%22paper%22%5D%2C%22topics%22%3A%5B%22well-being%22%2C%22complexity%22%5D%2C%22methods%22%3A%5B%22machine-learning%22%5D%2C%22path%22%3A%22%2Fposts%2Fwellbeing-ml%2Findex.qmd%22%7D%5D">
+
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
-<p align="right">
-<a href="./posts.html">All Posts »</a>
-</p>
+<script src="files/js/home.js"></script>
 
 
 
 
-</section>
 
-</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
@@ -798,7 +735,7 @@ Lasare Samartzidis ©
 <script>document.write(new Date().getFullYear())</script>
 </div>   
     <div class="nav-footer-center">
-<p>Build on <a href="https://github.com/drganghe/quarto-academic-website-template">Quarto Academic Website Template</a> adapted by <a href="http://drganghe.github.io">Dr.&nbsp;Gang He</a></p>
+<p>Built on the <a href="https://github.com/drganghe/quarto-academic-website-template">Quarto Academic Website Template</a> adapted by <a href="http://drganghe.github.io">Dr.&nbsp;Gang He</a> · Redesigned in collaboration with <a href="https://claude.com/claude-code">Claude Code</a></p>
 </div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">

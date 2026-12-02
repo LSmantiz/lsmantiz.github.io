@@ -1,0 +1,8 @@
+<%
+// Emits the posts as URL-encoded JSON (in a data attribute) for the homepage matrix, read by files/js/home.js.
+const data = items.map(item => ({
+  title: item.title, date: item.date, subtitle: item.subtitle, description: item.description,
+  categories: item.categories, topics: item.topics, methods: item.methods, path: item.path
+}));
+%>
+<div id="post-data-json" hidden data-json="<%- encodeURIComponent(JSON.stringify(data)) %>"></div>

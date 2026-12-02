@@ -6,6 +6,8 @@ author:
   - name: Lasare Samartzidis
 date: "2025-10-14"
 categories: [paper]
+topics: [complexity, regional-development, sustainability]   # homepage matrix rows
+methods: [network-analysis, machine-learning, agent-based-models]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: book

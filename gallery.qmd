@@ -10,6 +10,13 @@ Each figure links to the research post it comes from.
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-6 .gallery-card}
+[![](posts/abm-landscape/overview.png)](posts/abm-landscape/index.qmd)
+
+[**Mapping macroeconomic agent-based models**<br>
+An interactive family network of 84 works, from 1950s microsimulation to data-driven central-bank models.](posts/abm-landscape/index.qmd){.gallery-caption}
+:::
+
+::: {.g-col-12 .g-col-md-6 .gallery-card}
 [![](posts/phd-overview/overview.png)](posts/phd-overview/index.qmd)
 
 [**Sustainable regional development - A complexity economics analysis**<br>

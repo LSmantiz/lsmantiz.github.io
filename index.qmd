@@ -1,101 +1,63 @@
 ---
-title: "Lasare Samartzidis"
-subtitle: "Defended PhD in Economics, previously [IOER](https://www.ioer.de/) | Data Science • Data Visualization • Machine Learning • Large Language Models"
-description-meta: "Defended PhD in Economics — Data Science, Machine Learning, LLMs. Research projects, code, and interactive visualizations."
+pagetitle: "Lasare Samartzidis"
+description-meta: "Economist working on complexity, regional development and sustainability with data science, machine learning and LLMs. Research, code and interactive visualizations."
 image: "files/images/me.JPG"
-page-navigation: false
+page-layout: custom
 toc: false
-#sidebar: false
-page-layout: full
+page-navigation: false
+title-block-banner: false
 
-about:
-  id: hero-heading
-  template: trestles
-  image-width: 70%
-  links:
-    # - icon: envelope
-    #   text: E-mail
-    #   href: mailto:email@gmail.com    
-    - icon: bsky
-      text: Bluesky
-      href: https://bsky.app/profile/lsmantiz.bsky.social
-      target: _blank
-    - text: "{{< ai orcid >}} 0000-0001-5685-8485"   # use academic icons, "" are needed, you also need to install the fontawesome extension
-      href: https://orcid.org/0000-0001-5685-8485
-      target: _blank
-    - text: "{{< ai google-scholar >}} Google Scholar"
-      href: https://scholar.google.com/citations?user=yYTJkbcAAAAJ&hl=de&oi=sra
-      target: _blank
-#    - text: "{{< ai researchgate >}} Research Gate"
-#      href: https://www.researchgate.net
-#      target: _blank
-
-listing:   # Comment the listing section and delete corresponding lines in the index.qmd file to remove the recent posts
-  - id: recent-posts
-    contents: 
-      - posts
-      - posts/post-links.yml
-    exclude:
-      title: ""
-    type: grid
-    max-items: 3
-#    image-height: 150px
-    page-size: 3 #set same as max-times to remove the page number setting
-    fields: [image, date, title, subtitle]
-    max-description-length: 75
-    sort: 
-      - "date desc"
-      - "title asc"
+# Feeds the homepage matrix and "Latest work" list (see files/js/home.js).
+listing:
+  - id: post-data
+    contents: posts
+    template: files/templates/post-data.ejs
+    sort: "date desc"
+    date-format: "MMM YYYY"
+    page-size: 1000
+    fields: [title, date, subtitle, description, categories, topics, methods, path]
 ---
 
-:::{#hero-heading}
+```{=html}
+<canvas id="home-bg" aria-hidden="true"></canvas>
+<div id="home">
+  <header class="intro">
+    <h1>Economic questions, worked through with data</h1>
+    <p>I research complexity, regional development and sustainability, using network analysis, machine learning and large language models.</p>
+    <div class="cta"><a href="gallery.html">See the data vis gallery</a><a href="about.html">About me</a></div>
+  </header>
 
+  <section class="home-main" id="work">
+    <div class="glass">
+      <div class="mx"><div class="mxgrid" id="mxgrid"></div></div>
+      <div class="leg" id="leg"></div>
+    </div>
+    <div class="side glass">
+      <div class="sh"><h2 id="sel">Latest work</h2><button id="clr" hidden>Show all</button></div>
+      <ol id="list"></ol>
+      <a class="more" id="more" href="posts.html">All posts →</a>
+    </div>
+  </section>
 
-Hi, I’m Lasare — a researcher in Complexity and Ecological Economics with a PhD in Economics from TU Dresden. I have a passion for clear, meaningful, and reproducible insights. My research applies data science, visualization, machine learning, and large language models to economic questions, and I'm always interested in what new methods can add.
+  <section class="home-gallery glass" id="gallery">
+    <div class="gh"><h2>Data vis gallery</h2><a href="gallery.html">Open the full gallery →</a></div>
+    <div class="thumbs">
+      <a href="posts/abm-landscape/index.html"><img src="files/images/thumbs/abm.jpg" alt="" loading="lazy"><span>Mapping macroeconomic agent-based models</span></a>
+      <a href="posts/phd-overview/index.html"><img src="files/images/thumbs/phd.jpg" alt="" loading="lazy"><span>Sustainable regional development</span></a>
+      <a href="posts/regional-synchronisation/index.html"><img src="files/images/thumbs/sync.jpg" alt="" loading="lazy"><span>Synchronisation of regional development</span></a>
+      <a href="posts/llm-systematic-review/index.html"><img src="files/images/thumbs/llm.jpg" alt="" loading="lazy"><span>LLM-assisted systematic review</span></a>
+      <a href="posts/production-networks-labor-share/index.html"><img src="files/images/thumbs/net.jpg" alt="" loading="lazy"><span>Production networks and the labor share</span></a>
+      <a href="posts/wellbeing-ml/index.html"><img src="files/images/thumbs/wb.jpg" alt="" loading="lazy"><span>Regional well-being with interpretable ML</span></a>
+      <a href="posts/econ-interactive-tool/index.html"><img src="files/images/thumbs/tool.jpg" alt="" loading="lazy"><span>Interactive teaching tool</span></a>
+    </div>
+  </section>
+  <p class="season" id="season"></p>
+</div>
+```
 
-I enjoy tackling complex questions with code, but what excites me most is making the results easy to understand and useful for others. Whether it’s through interactive dashboards, geospatial analysis, an insightful chart, or simply well documented code, I aim to create tools and visuals that speak to both technical and non-technical audiences.
-
-I work across R and Python, with SQL and dbt for data pipelines. I've built tested, version-controlled workflows where the reproducibility is enforced by the code rather than asserted in a README — most recently [rebuilding the data preparation behind one of my papers](posts/wellbeing-pipeline/index.qmd) as a pipeline that runs in CI on every commit.
-
-Beyond the technical side, I love sharing ideas, collaborating across disciplines, and presenting my work. I’ve spoken at 18 international and national conferences and workshops and worked with teams at Leibniz, WIG2, and Fraunhofer. These experiences have shown me how important clear communication and openness are in making research impactful. Have a look at my [research](posts.qmd) and drop me an [email](mailto:lasare@web.de). I'm always happy to collaborate.
-
-## Experience
-
-- **Leibniz Institute of Ecological Urban & Regional Development, Dresden**  
-Doctoral Researcher, 2020-2026  
-Scientific Coordinator – Leibniz Lab Systemic Sustainability, 2024-2026  
-Scientific Coordinator – Leibniz Research Network Earth & Societies, 2023–2024 
-
-- **WIG2 – Scientific Institute for Health Economics and Health System Research, Leipzig**  
-Researcher, 2022–2023  
-
-- **Fraunhofer Center for International Management and Knowledge Economy IMW – Center for Economics of Materials (CEM), Halle (Saale)**  
-Researcher, 2019–2021 
-
-## Education
-
-- **PhD, Economics, defended July 2026, magna cum laude**   
-TU Dresden & Leibniz Institute of Ecological Urban & Regional Development, Dresden
-
-- **Master of Science, Economics, 2019**   
-Kiel University
-
-- **Erasmus Semester, 2017**   
-Lisbon School of Economics & Management    
- 
-
-- **Bachelor of Science, Business & Economics, 2014**   
-Friedrich Schiller University Jena 
-  
-
+:::{#post-data}
 :::
 
-
-<!-- Delete the following section and delete corresponding lines in the yaml part to remove the recent posts -->
-## Recent Posts
-Check out the latest &nbsp;[Papers](posts.qmd#category=paper)&nbsp;, &nbsp;[Projects](posts.qmd#category=project)&nbsp;, and &nbsp;[More »](/posts.qmd)
-
-:::{#recent-posts}
-:::
-
-<p align="right">[All Posts »](/posts.qmd)</p>
+```{=html}
+<script src="files/js/home.js"></script>
+```

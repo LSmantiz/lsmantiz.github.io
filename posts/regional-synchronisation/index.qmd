@@ -6,6 +6,8 @@ author:
   - name: Lasare Samartzidis
 date: "2025-08-08"
 categories: [paper]
+topics: [regional-development, production-networks, complexity]   # homepage matrix rows
+methods: [network-analysis]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: article-journal

@@ -1,0 +1,28 @@
+<!-- Seasonal palette (colorcombinations.org) + Inter. Runs in <head> so pages never flash the wrong colours.
+     Preview another season with ?season=spring|summer|autumn|winter in the URL. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function () {
+  var P = {
+    spring: { n: 'Spring Green & Ink',          pri: '#a7c957', acc: '#1c1c1c', bg: '#f8f4e9', ink: '#1c1c1c', mix: '100%', link: '#526a04' },
+    summer: { n: 'Valerian Yellow & Pale Blue', pri: '#dccb6e', acc: '#88b9c4', bg: '#f8f4e9', ink: '#2b2b2b', mix: '55%', link: '#716300' },
+    autumn: { n: 'Kite Brown & Gold',           pri: '#8a5a3b', acc: '#d4af37', bg: '#f8f4e9', ink: '#2b2b2b', mix: '55%', link: '#8a5633' },
+    winter: { n: 'Wisteria & Indigo',           pri: '#b5a6c9', acc: '#1c3d5a', bg: '#f4eee0', ink: '#1c2633', mix: '100%', link: '#68587b' }
+  };
+  var m = new Date().getMonth();
+  var k = (m < 2 || m === 11) ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn';
+  var q = /[?&]season=(spring|summer|autumn|winter)\b/.exec(location.search);
+  if (q) k = q[1];
+  var p = P[k], r = document.documentElement;
+  r.setAttribute('data-season', k);
+  r.style.setProperty('--pri', p.pri);
+  r.style.setProperty('--acc', p.acc);
+  r.style.setProperty('--bg', p.bg);
+  r.style.setProperty('--ink', p.ink);
+  r.style.setProperty('--accmix', p.mix);
+  r.style.setProperty('--link', p.link);
+  window.SEASON = { key: k, name: p.n };
+})();
+</script>

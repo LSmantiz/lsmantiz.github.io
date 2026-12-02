@@ -2,6 +2,7 @@
   {
     "listing": "/posts.html",
     "items": [
+      "/posts/abm-landscape/index.html",
       "/posts/wellbeing-pipeline/index.html",
       "/posts/econ-interactive-tool/index.html",
       "/posts/phd-overview/index.html",
@@ -16,8 +17,13 @@
     "items": []
   },
   {
+    "listing": "/people.html",
+    "items": []
+  },
+  {
     "listing": "/index.html",
     "items": [
+      "/posts/abm-landscape/index.html",
       "/posts/wellbeing-pipeline/index.html",
       "/posts/econ-interactive-tool/index.html",
       "/posts/phd-overview/index.html",
@@ -26,9 +32,5 @@
       "/posts/regional-synchronisation/index.html",
       "/posts/wellbeing-ml/index.html"
     ]
-  },
-  {
-    "listing": "/people.html",
-    "items": []
   }
 ]

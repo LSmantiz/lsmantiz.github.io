@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Lasare Samartzidis">
+<meta name="dcterms.date" content="2026-12-01">
+<meta name="description" content="How macro ABMs grew from 1950s microsimulation to data-driven central-bank models: an interactive family network of 84 works, built with AI-assisted citation tracing and a Scopus search.">
+
+<title>Mapping macroeconomic agent-based models – Lasare Samartzidis</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-c3ee23601e2ab4dac63c16e321f40925.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id="></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '', { 'anonymize_ip': true});
+</script>
+
+<!-- 
+Load Academicons v1: https://jpswalsh.github.io/academicons/
+-->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+
+<link rel="stylesheet" href="http://maxcdn.bootstrapcdn.com/font-awesome/4.3.0/css/font-awesome.min.css">
+
+
+<!---
+The following code are needed to show dimension citation and altmetrics.
+https://api.altmetric.com/embeds.html
+https://badge.dimensions.ai/
+--->
+
+<script type="text/javascript" src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script>
+
+<script async="" src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
+
+<script type="text/javascript" src="//cdn.plu.mx/widget-popup.js"></script>
+<script defer="" src="https://cloud.umami.is/script.js" data-website-id="901d87be-18f7-438d-a166-7351b9044576"></script>
+<!-- Seasonal palette (colorcombinations.org) + Inter. Runs in <head> so pages never flash the wrong colours.
+     Preview another season with ?season=spring|summer|autumn|winter in the URL. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<script>
+(function () {
+  var P = {
+    spring: { n: 'Spring Green & Ink',          pri: '#a7c957', acc: '#1c1c1c', bg: '#f8f4e9', ink: '#1c1c1c', mix: '100%', link: '#526a04' },
+    summer: { n: 'Valerian Yellow & Pale Blue', pri: '#dccb6e', acc: '#88b9c4', bg: '#f8f4e9', ink: '#2b2b2b', mix: '55%', link: '#716300' },
+    autumn: { n: 'Kite Brown & Gold',           pri: '#8a5a3b', acc: '#d4af37', bg: '#f8f4e9', ink: '#2b2b2b', mix: '55%', link: '#8a5633' },
+    winter: { n: 'Wisteria & Indigo',           pri: '#b5a6c9', acc: '#1c3d5a', bg: '#f4eee0', ink: '#1c2633', mix: '100%', link: '#68587b' }
+  };
+  var m = new Date().getMonth();
+  var k = (m < 2 || m === 11) ? 'winter' : m < 5 ? 'spring' : m < 8 ? 'summer' : 'autumn';
+  var q = /[?&]season=(spring|summer|autumn|winter)\b/.exec(location.search);
+  if (q) k = q[1];
+  var p = P[k], r = document.documentElement;
+  r.setAttribute('data-season', k);
+  r.style.setProperty('--pri', p.pri);
+  r.style.setProperty('--acc', p.acc);
+  r.style.setProperty('--bg', p.bg);
+  r.style.setProperty('--ink', p.ink);
+  r.style.setProperty('--accmix', p.mix);
+  r.style.setProperty('--link', p.link);
+  window.SEASON = { key: k, name: p.n };
+})();
+</script>
+
+
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../../season.css">
+<link rel="stylesheet" href="abm-landscape.css">
+<meta property="og:title" content="Mapping macroeconomic agent-based models – Lasare Samartzidis">
+<meta property="og:description" content="How macro ABMs grew from 1950s microsimulation to data-driven central-bank models: an interactive family network of 84 works, built with AI-assisted citation tracing and a Scopus search.">
+<meta property="og:image" content="https://lsmantiz.github.io/posts/abm-landscape/overview.png">
+<meta property="og:site_name" content="Lasare Samartzidis">
+<meta property="og:image:height" content="1050">
+<meta property="og:image:width" content="1400">
+<meta name="twitter:title" content="Mapping macroeconomic agent-based models – Lasare Samartzidis">
+<meta name="twitter:description" content="How macro ABMs grew from 1950s microsimulation to data-driven central-bank models: an interactive family network of 84 works, built with AI-assisted citation tracing and a Scopus search.">
+<meta name="twitter:image" content="https://lsmantiz.github.io/posts/abm-landscape/overview.png">
+<meta name="twitter:image-height" content="1050">
+<meta name="twitter:image-width" content="1400">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Lasare Samartzidis</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html"> 
+<span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../gallery.html"> 
+<span class="menu-text">Data vis gallery</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../files/cv.pdf"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LSmantiz" target="_blank"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://bsky.app/profile/lsmantiz.bsky.social" target="_blank"> 
+<span class="menu-text"><i class="fa-brands fa-bluesky" aria-label="bluesky"></i></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../posts.xml" target="_blank"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Mapping macroeconomic agent-based models</h1>
+<p class="subtitle lead"><em>A literature map built with an AI research assistant and a Scopus search</em></p>
+  <div class="quarto-categories">
+    <div class="quarto-category">project</div>
+    <div class="quarto-category">interactive</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    How macro ABMs grew from 1950s microsimulation to data-driven central-bank models: an interactive family network of 84 works, built with AI-assisted citation tracing and a Scopus search.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Lasare Samartzidis </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 1, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<!-- Converted from a standalone page (abm-landscape.html). The network and the margin
+     reference notes are drawn by abm-landscape.js; its data (works, links, references)
+     lives at the top of that file. Cite links: [text](#ref-key){.cite ref="key"}. -->
+<p>Macroeconomic agent-based models (macro ABMs) simulate an economy as many interacting households, firms, banks and a government. GDP, unemployment and crises emerge from their interactions rather than being imposed through equilibrium. This page maps how the field grew from 1950s microsimulation to today’s data-driven central-bank models, and explains step by step how the map was made.</p>
+<p>Macro ABMs are often developed in families, and visualising the development of these families has been on my to-do list for a while. I used Claude code to create this document and the visualisation, in the hope that it is useful to others interested in the field and beyond. Feedback and comments are very welcome.</p>
+<section id="what-the-map-shows" class="level2 page-columns page-full">
+<h2 class="anchored" data-anchor-id="what-the-map-shows">What the map shows</h2>
+<ul>
+<li><strong>A handful of founding models carry the field.</strong> Most work descends from four roots: the evolutionary K+S model (<a href="#ref-ks" class="cite" data-ref="ks">Dosi, Fagiolo &amp; Roventini 2010</a>), the financial-fragility CATS family (<a href="#ref-cats" class="cite" data-ref="cats">Delli Gatti et al.&nbsp;2005</a>), EURACE (<a href="#ref-eur" class="cite" data-ref="eur">Deissenberg, van der Hoog &amp; Dawid 2008</a>) and the data-driven Austria model (<a href="#ref-pol" class="cite" data-ref="pol">Poledna et al.&nbsp;2023</a>).</li>
+<li><strong>The 2007–09 crisis was the turning point.</strong> Before it, macro ABMs were proofs of concept. After it, central banks took them up for stress tests, housing policy and forecasting (<a href="#ref-borsos" class="cite" data-ref="borsos">Borsos et al.&nbsp;2025</a>).</li>
+<li><strong>Climate and energy now dominate.</strong> Since about 2019 the busiest branches are climate extensions: DSK and its offshoots, the MATRIX model and the EURACE Genoa line.</li>
+<li><strong>Data-driven models are spreading fastest.</strong> The Austrian design has been carried to the euro area, Italy, 38 OECD countries and a UK climate model, and it forecasts about as well as VAR and DSGE benchmarks.</li>
+<li><strong>Bridge papers join the families.</strong> Nine links cross between families, for example K+S authors moving into macroprudential policy (<a href="#ref-pop" class="cite" data-ref="pop">Popoyan, Napoletano &amp; Roventini 2017</a>) and Bayesian estimation feeding the data-driven models (<a href="#ref-bay" class="cite" data-ref="bay">Delli Gatti &amp; Grazzini 2020</a>).</li>
+</ul>
+<div class="column-screen-inset-left">
+<figure class="abm-network figure"><div id="network"></div><figcaption>Family network · 84 works in 9 lineages · links run from earlier to later work · ringed dots were found through the Scopus search</figcaption></figure>
+</div>
+<p><strong>How to read it.</strong> Each dot is one work, placed at its publication year in the row of its model family. Every link runs left to right, from a work to the later work that builds on it. Hover over a work to preview its chain; click it to keep the whole chain lit (back to its forerunners and forward to everything built on it) and to see its reference in the margin. Dashed links cross between families, dotted ones are inferred rather than stated, and ringed dots were found through the Scopus search described below.</p>
+<section id="where-the-field-came-from" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-field-came-from">Where the field came from</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Phase</th>
+<th>Years</th>
+<th>What happened</th>
+<th>Key works</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Microsimulation</td>
+<td>1957–1990</td>
+<td>Simulated households and firms add up to aggregates, mostly without interaction.</td>
+<td><a href="#ref-orc" class="cite" data-ref="orc">Orcutt (1957)</a>; <a href="#ref-mos" class="cite" data-ref="mos">Eliasson’s MOSES model of Sweden (1978)</a>; <a href="#ref-nw" class="cite" data-ref="nw">Nelson &amp; Winter (1982)</a></td>
+</tr>
+<tr class="even">
+<td>Complexity economics</td>
+<td>1987–2005</td>
+<td>Adaptive agents, learning and emergence at the Santa Fe Institute.</td>
+<td><a href="#ref-arthur" class="cite" data-ref="arthur">Arthur et al.&nbsp;(1997)</a>; <a href="#ref-asp" class="cite" data-ref="asp">Basu, Pryor &amp; Quint ASPEN (1998)</a>; <a href="#ref-tesf" class="cite" data-ref="tesf">Tesfatsion &amp; Judd (2006)</a></td>
+</tr>
+<tr class="odd">
+<td>Model families</td>
+<td>2005–2010</td>
+<td>First closed macro ABMs with firms, banks and credit.</td>
+<td><a href="#ref-cats" class="cite" data-ref="cats">Delli Gatti et al.&nbsp;(2005)</a>; <a href="#ref-eur" class="cite" data-ref="eur">Deissenberg et al.&nbsp;(2008)</a>; <a href="#ref-ks" class="cite" data-ref="ks">Dosi, Fagiolo &amp; Roventini (2010)</a></td>
+</tr>
+<tr class="even">
+<td>Policy turn</td>
+<td>2009–2018</td>
+<td>Calls from policymakers; fiscal, monetary and macroprudential experiments.</td>
+<td><a href="#ref-farmer" class="cite" data-ref="farmer">Farmer &amp; Foley (2009)</a>; <a href="#ref-sfc" class="cite" data-ref="sfc">Caiani et al.&nbsp;(2016)</a>; <a href="#ref-hbo" class="cite" data-ref="hbo">Baptista et al.&nbsp;(2016)</a></td>
+</tr>
+<tr class="odd">
+<td>Data and AI</td>
+<td>2019–today</td>
+<td>Data-initialised forecasting, climate applications, ML calibration and LLM agents.</td>
+<td><a href="#ref-pol" class="cite" data-ref="pol">Poledna et al.&nbsp;(2023)</a>; <a href="#ref-sbi" class="cite" data-ref="sbi">Dyer et al.&nbsp;(2024)</a>; <a href="#ref-llm" class="cite" data-ref="llm">Li et al.&nbsp;(2024)</a></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-model-families-compared" class="level3">
+<h3 class="anchored" data-anchor-id="the-model-families-compared">The model families compared</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Family</th>
+<th>Emphasis</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>K+S / DSK</td>
+<td>Innovation, growth and cycles; climate</td>
+<td>Long and short run in one model</td>
+<td>Calibrated to stylised facts, little estimation</td>
+</tr>
+<tr class="even">
+<td>CATS / AB-SFC / MATRIX</td>
+<td>Credit, balance sheets, fragility</td>
+<td>Fully consistent accounting</td>
+<td>Many parameters, sensitive results</td>
+</tr>
+<tr class="odd">
+<td>Mark-0</td>
+<td>Phase diagrams of a minimal model</td>
+<td>Shows where crises lie</td>
+<td>Hard to transfer to rich models</td>
+</tr>
+<tr class="even">
+<td>EURACE (Bielefeld, Genoa)</td>
+<td>Large, spatial, many markets</td>
+<td>Regional and energy policy</td>
+<td>Heavy to run, few outside users</td>
+</tr>
+<tr class="odd">
+<td>Data-driven (Poledna line)</td>
+<td>National accounts and input-output tables</td>
+<td>Competitive forecasts</td>
+<td>Simple behaviour, tied to input data</td>
+</tr>
+<tr class="even">
+<td>Housing ABMs</td>
+<td>Mortgage markets and lending limits</td>
+<td>Used directly in policy</td>
+<td>Partial unless coupled to a macro model</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="open-gaps" class="level3">
+<h3 class="anchored" data-anchor-id="open-gaps">Open gaps</h3>
+<ul>
+<li>No data-initialised macro ABM exists yet for a low-income country.</li>
+<li>Estimation still covers only a few parameters; the rest are set by hand (<a href="#ref-win" class="cite" data-ref="win">Windrum, Fagiolo &amp; Moneta 2007</a>; <a href="#ref-fagiolo" class="cite" data-ref="fagiolo">Fagiolo &amp; Roventini 2017</a>).</li>
+<li>Newer calibration methods, such as neural inference (<a href="#ref-sbi" class="cite" data-ref="sbi">Dyer et al.&nbsp;2024</a>) and differentiable models (<a href="#ref-dif" class="cite" data-ref="dif">Quera-Bofarull et al.&nbsp;2023</a>), have not yet been applied to a full-scale macro model.</li>
+<li>There is no shared forecasting benchmark across families and no accepted way to validate LLM agents (<a href="#ref-llm" class="cite" data-ref="llm">Li et al.&nbsp;2024</a>).</li>
+</ul>
+</section>
+</section>
+<section id="how-this-map-was-built" class="level2">
+<h2 class="anchored" data-anchor-id="how-this-map-was-built">How this map was built</h2>
+<p>The map was made in two passes over about three weeks of short sessions. An AI research assistant (Claude) did the searching, reading and coding, following a fixed review procedure; a Scopus search then checked and extended its results.</p>
+<ol type="1">
+<li><p><strong>Scope and questions.</strong> The topic was fixed as whole-economy ABMs from the 1950s to 2026, and split into five questions: history, methods, data, objects studied and open gaps.</p></li>
+<li><p><strong>Anchor reviews.</strong> Four published reviews served as the starting point: <a href="#ref-dawid" class="cite" data-ref="dawid">Dawid &amp; Delli Gatti (2018)</a> for the model families, <a href="#ref-fagiolo" class="cite" data-ref="fagiolo">Fagiolo &amp; Roventini (2017)</a> for policy and validation, <a href="#ref-axtell" class="cite" data-ref="axtell">Axtell &amp; Farmer (2025)</a> for the broad history, and <a href="#ref-borsos" class="cite" data-ref="borsos">Borsos et al.&nbsp;(2025)</a> for central-bank use.</p></li>
+<li><p><strong>Strand map.</strong> The reviews’ classifications were merged into four strands: evolutionary K+S, financial fragility (CATS and stock-flow-consistent models), large-scale and data-driven models, and calibration methods. Each strand got a list of founding works.</p></li>
+<li><p><strong>Citation tracing.</strong> One search agent per strand ran in parallel. Each checked its founding works (backward) and then looked for later works that cite and extend them (forward), stopping after 15–20 verified works per strand.</p></li>
+<li><p><strong>Bibliometric cross-check.</strong> A Scopus search (query below, run on 19 November 2026) returned 186 papers. A language model then screened them and kept only those that build or use an actual ABM, sorting out reviews and other non-model papers. That left 73 papers. Each entry’s references and citing works were traced to see which model it builds on. 43 of them connect to the families above and were added (the ringed dots); the rest are standalone models or outside the scope. The AI search had found only 10 of these 73 on its own, mostly because it skipped application papers and lineages that never cite the founding works.</p>
+<p>The Scopus query, run on titles, abstracts and keywords, limited to English:</p>
+<pre><code>TITLE-ABS-KEY ( macroeconomic* AND ( ( ABM* ) OR ( agent-based AND simulation* )
+  OR ( agent-based AND model* ) OR ( agent AND based AND model* ) OR agent-based* )
+  AND ( resource* OR raw-material* OR transition* OR transform* OR emission* OR energy OR climate ) )
+  AND LANGUAGE ( "English" )</code></pre>
+<p>Its last block restricts results to resources, transitions, emissions, energy and climate. That is why the ringed works cluster in the climate and energy branches, and why the search alone would miss the housing, forecasting and methods lines.</p></li>
+<li><p><strong>Visualisation.</strong> Every work became a dot with a year, a family row and typed links (same family, bridge, inferred, forerunner). Rows are packed so labels never collide, and the order of the nine family rows was chosen by testing all 362,880 orders and keeping the one with the shortest total length of links between rows. The network is drawn with plain JavaScript and SVG, without external libraries.</p></li>
+</ol>
+<section id="where-the-sources-come-from" class="level3">
+<h3 class="anchored" data-anchor-id="where-the-sources-come-from">Where the sources come from</h3>
+<ul>
+<li><strong>Citation indexes were not available.</strong> OpenAlex, Semantic Scholar and Crossref were blocked in the working environment, so tracing ran through web search, RePEc/IDEAS, arXiv, publisher pages and working-paper repositories.</li>
+<li><strong>Each link carries its evidence level.</strong> Solid links were stated on a page that was read (for example “we extend the DSK model”); dotted links rest on shared authors, titles or reference lists.</li>
+<li><strong>References were checked against a source page</strong> where possible. About 20 classic references come from standard bibliographic records and carry no paper link, and a few newer titles are paraphrased because the exact title could not be confirmed; these say so.</li>
+<li><strong>The Scopus search and LLM screening</strong> supplied full bibliographic records (DOIs, journals, pages) for the 41 ringed works. The screening was not perfect: tracing showed that about 16 of the 73 kept papers are still not whole-economy ABMs (for example single-bank tools, farm-level models or equation-based models).</li>
+</ul>
+</section>
+<section id="what-to-take-from-the-method" class="level3">
+<h3 class="anchored" data-anchor-id="what-to-take-from-the-method">What to take from the method</h3>
+<ul>
+<li><strong>An AI search finds the main lines but misses breadth.</strong> Forward tracing from a few founding works reliably recovers the big models, but it skips applications and separate lineages. A bibliometric search fills that gap; together they cover far more than either alone.</li>
+<li><strong>Verify every citation.</strong> One link in the first pass pointed to the wrong paper; the bibliometric record caught it.</li>
+<li><strong>Keep evidence visible.</strong> Marking inferred links separately lets readers judge how firm each connection is.</li>
+</ul>
+</section>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<div class="abm-note">
+<p>All works cited on this page or shown in the network. “In network” jumps to the work in the graphic and shows its chain. Where an exact title could not be confirmed, the entry says “title paraphrased”.</p>
+</div>
+<ol class="sources">
+<li id="ref-amen"><a class="tag net" href="#network" data-node="amen">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Amendola, M., Lamperti, F., Roventini, A. &amp; Sapio, A. (2024). Energy efficiency policies in an agent-based macroeconomic model. <i>Structural Change and Economic Dynamics</i> 68, 116–132.</span> <a class="ext" href="https://doi.org/10.1016/j.strueco.2023.10.003" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-arthur"><span class="reftext">Arthur, W. B., Durlauf, S. N. &amp; Lane, D. A. (eds.) (1997). <i>The Economy as an Evolving Complex System II</i>. Addison-Wesley.</span></li>
+<li id="ref-ccm"><a class="tag net" href="#network" data-node="ccm">in network</a> <span class="reftext">Assenza, T., Delli Gatti, D. &amp; Grazzini, J. (2015). Emergent dynamics of a macroeconomic agent based model with capital and credit. <i>Journal of Economic Dynamics and Control</i> 50, 5–28.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:dyncon:v:50:y:2015:i:c:p:5-28" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-axtell"><span class="reftext">Axtell, R. L. &amp; Farmer, J. D. (2025). Agent-based modeling in economics and finance: past, present, and future. <i>Journal of Economic Literature</i> 63(1), 197–287.</span> <a class="ext" href="https://www.aeaweb.org/doi/10.1257/jel.20221319" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-bach"><a class="tag net" href="#network" data-node="bach">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Bachner, G., Knittel, N., Poledna, S., Hochrainer-Stigler, S. &amp; Reiter, K. (2023). Revealing indirect risks in complex socioeconomic systems: a highly detailed multi-model analysis of flood events in Austria. <i>Risk Analysis</i> 44(1), 229–243.</span> <a class="ext" href="https://doi.org/10.1111/risa.14144" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-hbo"><a class="tag net" href="#network" data-node="hbo">in network</a> <span class="reftext">Baptista, R., Farmer, J. D., Hinterschweiger, M., Low, K., Tang, D. &amp; Uluc, A. (2016). Macroprudential policy in an agent-based model of the UK housing market. Bank of England Staff Working Paper 619.</span> <a class="ext" href="https://www.bankofengland.co.uk/working-paper/2016/macroprudential-policy-in-an-agent-based-model-of-the-uk-housing-market" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-hmac"><a class="tag net" href="#network" data-node="hmac">in network</a> <span class="reftext">Bardoscia, M. et al. (2025). The UK housing ABM embedded in a macro agent-based model. Bank of England SWP 1066 / Banco de España DT 2502. (Title paraphrased.)</span> <a class="ext" href="https://ideas.repec.org/p/bde/wpaper/2502.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-asp"><a class="tag net" href="#network" data-node="asp">in network</a> <span class="reftext">Basu, N., Pryor, R. &amp; Quint, T. (1998). ASPEN: a microsimulation model of the economy. <i>Computational Economics</i> 12(3), 223–241.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:kap:compec:v:12:y:1998:i:3:p:223-41" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-vir"><a class="tag net" href="#network" data-node="vir">in network</a> <span class="reftext">Basurto, A., Dawid, H., Harting, P., Hepp, J. &amp; Kohlweyer, D. (2023). Eurace@Unibi coupled with an epidemic model to assess COVID-19 containment policies. <i>Journal of Economic Interaction and Coordination</i>. (Title paraphrased.)</span> <a class="ext" href="https://doi.org/10.1007/s11403-022-00369-2" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-bazz"><a class="tag net" href="#network" data-node="bazz">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Bazzana, D., Rizzati, M., Ciola, E., Turco, E. &amp; Vergalli, S. (2024). Warming the MATRIX: uncertainty and heterogeneity in climate change impacts and policy targets in the Euro Area. <i>Energy Economics</i> 134, 107585.</span> <a class="ext" href="https://doi.org/10.1016/j.eneco.2024.107585" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-bert"><a class="tag net" href="#network" data-node="bert">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Bertani, F., Ponta, L., Raberto, M., Teglio, A. &amp; Cincotti, S. (2021). The complexity of the intangible digital economy: an agent-based model. <i>Journal of Business Research</i> 129, 527–540.</span> <a class="ext" href="https://doi.org/10.1016/j.jbusres.2020.03.041" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-borsos"><span class="reftext">Borsos, A., Carro, A., Glielmo, A., Hinterschweiger, M., Kaszowska-Mojsa, J. &amp; Uluc, A. (2025). Agent-based modeling at central banks: recent developments and new challenges. Bank of England Staff Working Paper 1122.</span> <a class="ext" href="https://www.bankofengland.co.uk/working-paper/2025/agent-based-modeling-at-central-banks-recent-developments-and-new-challenges" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-slp"><a class="tag net" href="#network" data-node="slp">in network</a> <span class="reftext">Bouchaud, J.-P. et al. (2024). Mark-0 phase diagram and the search for the parameters that matter before calibration. arXiv 2412.11259. (Title paraphrased.)</span> <a class="ext" href="https://arxiv.org/abs/2412.11259" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-sfc"><a class="tag net" href="#network" data-node="sfc">in network</a> <span class="reftext">Caiani, A., Godin, A., Caverzasi, E., Gallegati, M., Kinsella, S. &amp; Stiglitz, J. E. (2016). Agent based-stock flow consistent macroeconomics: towards a benchmark model. <i>Journal of Economic Dynamics and Control</i> 69, 375–408.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:dyncon:v:69:y:2016:i:c:p:375-408" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-catal"><a class="tag net" href="#network" data-node="catal">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Catalano, M., Di Domenico, J. &amp; Riccetti, L. (2026). Testing climate NGFS scenarios through the lens of a large-scale ABM for the Italian economy. <i>Energy Economics</i> 161, 109489.</span> <a class="ext" href="https://doi.org/10.1016/j.eneco.2026.109489" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-ciam"><a class="tag net" href="#network" data-node="ciam">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Ciambezi, L., Guerini, M., Napoletano, M. &amp; Roventini, A. (2025). Accounting for the multiple sources of inflation: an agent-based model investigation. <i>Journal of Economic Dynamics and Control</i> 178, 105139. (Base model not named.)</span> <a class="ext" href="https://doi.org/10.1016/j.jedc.2025.105139" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-crm"><a class="tag net" href="#network" data-node="crm">in network</a> <span class="reftext">Cincotti, S., Raberto, M. &amp; Teglio, A. (2010). Credit money and macroeconomic instability in the agent-based model and simulator Eurace. <i>Economics: The Open-Access, Open-Assessment E-Journal</i> 2010-26.</span> <a class="ext" href="https://ideas.repec.org/a/zbw/ifweej/201026.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-mtx"><a class="tag net" href="#network" data-node="mtx">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Ciola, E. et al. (2023). Enter the MATRIX model: a Multi-Agent model for Transition Risks with application to energy shocks. <i>Journal of Economic Dynamics and Control</i> 146.</span> <a class="ext" href="https://ideas.repec.org/a/eee/dyncon/v146y2023ics0165188922002925.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-ciol25"><a class="tag net" href="#network" data-node="ciol25">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Ciola, E., Turco, E. M., Rizzati, M. C. P., Bazzana, D. &amp; Vergalli, S. (2025). Taking the green pill: macroeconomic and financial risks of the energy transition in the MATRIX model. <i>Journal of Economic Behavior &amp; Organization</i> 239, 107283.</span> <a class="ext" href="https://doi.org/10.1016/j.jebo.2025.107283" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dawid"><span class="reftext">Dawid, H. &amp; Delli Gatti, D. (2018). Agent-based macroeconomics. In C. Hommes &amp; B. LeBaron (eds.), <i>Handbook of Computational Economics</i> vol. 4, 63–156. Elsevier.</span> <a class="ext" href="https://pub.uni-bielefeld.de/record/2917066" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-aut"><a class="tag net" href="#network" data-node="aut">in network</a> <span class="reftext">Dawid, H. &amp; Neugart, M. (2023). A task-based model of automation, labour share and inequality. <i>Journal of Evolutionary Economics</i> 33. (Title paraphrased.)</span> <a class="ext" href="https://doi.org/10.1007/s00191-022-00803-5" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-unibi"><a class="tag net" href="#network" data-node="unibi">in network</a> <span class="reftext">Dawid, H., Gemkow, S., Harting, P., van der Hoog, S. &amp; Neugart, M. (2012/2018). Agent-based macroeconomic modeling and policy analysis: the Eurace@Unibi model. Working paper 2012; <i>Oxford Handbook of Computational Economics and Finance</i> 2018, 490–519.</span> <a class="ext" href="https://pub.uni-bielefeld.de/record/2915476" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-coh"><a class="tag net" href="#network" data-node="coh">in network</a> <span class="reftext">Dawid, H., Harting, P. &amp; Neugart, M. (2018). EU cohesion policy, convergence and inequality in a two-region version of Eurace@Unibi. <i>Journal of Economic Behavior &amp; Organization</i> 150, 220–255. (Title paraphrased.)</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:jeborg:v:150:y:2018:i:c:p:220-255" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-eur"><a class="tag net" href="#network" data-node="eur">in network</a> <span class="reftext">Deissenberg, C., van der Hoog, S. &amp; Dawid, H. (2008). EURACE: a massively parallel agent-based model of the European economy. <i>Applied Mathematics and Computation</i>.</span> <a class="ext" href="https://ideas.repec.org/p/hal/wpaper/halshs-00339756.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-bay"><a class="tag net" href="#network" data-node="bay">in network</a> <span class="reftext">Delli Gatti, D. &amp; Grazzini, J. (2020). Rising to the challenge: Bayesian estimation and forecasting techniques for macroeconomic agent based models. <i>Journal of Economic Behavior &amp; Organization</i> 178, 875–902.</span> <a class="ext" href="https://ideas.repec.org/a/eee/jeborg/v178y2020icp875-902.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-cats"><a class="tag net" href="#network" data-node="cats">in network</a> <span class="reftext">Delli Gatti, D., Di Guilmi, C., Gaffeo, E., Giulioni, G., Gallegati, M. &amp; Palestrini, A. (2005). A new approach to business fluctuations: heterogeneous interacting agents, scaling laws and financial fragility. <i>Journal of Economic Behavior &amp; Organization</i> 56(4), 489–512.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:jeborg:v:56:y:2005:i:4:p:489-512" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-cnet"><a class="tag net" href="#network" data-node="cnet">in network</a> <span class="reftext">Delli Gatti, D., Gallegati, M., Greenwald, B., Russo, A. &amp; Stiglitz, J. E. (2010). The financial accelerator in an evolving credit network. <i>Journal of Economic Dynamics and Control</i> 34(9), 1627–1650.</span> <a class="ext" href="https://academiccommons.columbia.edu/doi/10.7916/D82N5C4F" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-ita"><a class="tag net" href="#network" data-node="ita">in network</a> <span class="reftext">Di Domenico, L., Catalano, M. &amp; Riccetti, L. (2025). The Poledna data-driven ABM applied to Italy: does scale improve forecasts? <i>Economic Modelling</i> 147. (Title paraphrased.)</span> <a class="ext" href="https://u-pad.unimc.it/bitstream/11393/353890/1/Ec%20Mod%202025.pdf" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dido"><a class="tag net" href="#network" data-node="dido">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Di Domenico, L., Raberto, M. &amp; Safarzynska, K. (2023). Resource scarcity, circular economy and the energy rebound: a macro-evolutionary input-output model. <i>Energy Economics</i> 128, 107155.</span> <a class="ext" href="https://doi.org/10.1016/j.eneco.2023.107155" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-clim"><a class="tag net" href="#network" data-node="clim">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">D’Orazio, P., Pham, A.-D. &amp; Nguyen, S. H. (2025). CliMaPan-Lab: an open-source Python framework for agent-based macroeconomic simulation of climate- and pandemic-related systemic risks. <i>SoftwareX</i> 32, 102408.</span> <a class="ext" href="https://doi.org/10.1016/j.softx.2025.102408" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dor26"><a class="tag net" href="#network" data-node="dor26">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">D’Orazio, P., Pham, A.-D. &amp; Nguyen, S. H. (2026). When pandemics meet climate risk: an agent-based model of non-linear macroeconomic dynamics under compound stress. <i>Journal of Economic Dynamics and Control</i> 189, 105356.</span> <a class="ext" href="https://doi.org/10.1016/j.jedc.2026.105356" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-lab"><a class="tag net" href="#network" data-node="lab">in network</a> <span class="reftext">Dosi, G. et al. (2017). When more flexibility yields more fragility: the microfoundations of Keynesian aggregate unemployment. <i>Journal of Economic Dynamics and Control</i> 81, 162–186.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:dyncon:v:81:y:2017:i:c:p:162-186" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-ks"><a class="tag net" href="#network" data-node="ks">in network</a> <span class="reftext">Dosi, G., Fagiolo, G. &amp; Roventini, A. (2010). Schumpeter meeting Keynes: a policy-friendly model of endogenous growth and business cycles. <i>Journal of Economic Dynamics and Control</i> 34(9), 1748–1767.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:dyncon:v:34:y:2010:i:9:p:1748-1767" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-sbi"><a class="tag net" href="#network" data-node="sbi">in network</a> <span class="reftext">Dyer, J., Cannon, P., Farmer, J. D. &amp; Schmon, S. (2024). Black-box Bayesian inference for agent-based models. <i>Journal of Economic Dynamics and Control</i> 161.</span> <a class="ext" href="https://doi.org/10.1016/j.jedc.2024.104827" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-eli23"><a class="tag net" href="#network" data-node="eli23">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Eliasson, G. (2023). Bringing markets back into economics. <i>Journal of Economic Behavior &amp; Organization</i> 216, 686–710.</span> <a class="ext" href="https://doi.org/10.1016/j.jebo.2023.10.001" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-mos"><a class="tag net" href="#network" data-node="mos">in network</a> <span class="reftext">Eliasson, G. (ed.) (1978). <i>A Micro-to-Macro Model of the Swedish Economy</i>. IUI, Stockholm.</span> <a class="ext" href="https://ifn.se/direktlankade-sidor/moses/" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-fagiolo"><span class="reftext">Fagiolo, G. &amp; Roventini, A. (2017). Macroeconomic policy in DSGE and agent-based models redux: new developments and challenges ahead. <i>Journal of Artificial Societies and Social Simulation</i> 20(1), 1.</span> <a class="ext" href="https://www.jasss.org/20/1/1.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-fanti"><a class="tag net" href="#network" data-node="fanti">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Fanti, L. (2021). ‘Kaldor facts’ and the decline of wage share: an agent based-stock flow consistent model of induced technical change along Classical and Keynesian lines. <i>Journal of Evolutionary Economics</i> 31(2), 379–415.</span> <a class="ext" href="https://doi.org/10.1007/s00191-020-00686-4" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-farmer"><span class="reftext">Farmer, J. D. &amp; Foley, D. (2009). The economy needs agent-based modelling. <i>Nature</i> 460, 685–686.</span></li>
+<li id="ref-sim"><a class="tag net" href="#network" data-node="sim">in network</a> <span class="reftext">Feng, Lu, Su &amp; He (2025). SimCity: an LLM-driven economy with households, firms, a central bank and a government. arXiv 2510.01297. (Title paraphrased.)</span> <a class="ext" href="https://arxiv.org/abs/2510.01297" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-fier"><a class="tag net" href="#network" data-node="fier">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Fierro, L. E., Reissl, S., Lamperti, F., Campiglio, E., Drouet, L., Emmerling, J., Kremer, E. &amp; Tavoni, M. (2026). Safeguarding macro-financial stability under carbon pricing and rapid energy transition. <i>Communications Earth &amp; Environment</i> 7.</span> <a class="ext" href="https://doi.org/10.1038/s43247-026-03209-4" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-gerd"><a class="tag net" href="#network" data-node="gerd">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Gerdes, L., Rengs, B. &amp; Scholz-Wäckerle, M. (2022). Labor and environment in global value chains: an evolutionary policy study with a three-sector and two-region agent-based macroeconomic model. <i>Journal of Evolutionary Economics</i> 32(1), 123–173.</span> <a class="ext" href="https://doi.org/10.1007/s00191-021-00750-7" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-smd"><a class="tag net" href="#network" data-node="smd">in network</a> <span class="reftext">Grazzini, J. &amp; Richiardi, M. (2015). Estimation of ergodic agent-based models by simulated minimum distance. <i>Journal of Economic Dynamics and Control</i> 51, 148–165; Grazzini, J., Richiardi, M. &amp; Tsionas, M. (2017). Bayesian estimation of agent-based models. <i>Journal of Economic Dynamics and Control</i> 77, 26–47.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:dyncon:v:51:y:2015:i:c:p:148-165" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-grilli"><a class="tag net" href="#network" data-node="grilli">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Grilli, R., Tedeschi, G. &amp; Gallegati, M. (2014). Network approach for detecting macroeconomic instability. SITIS 2014, 440–446.</span> <a class="ext" href="https://doi.org/10.1109/sitis.2014.96" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-m0"><a class="tag net" href="#network" data-node="m0">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Gualdi, S., Tarzia, M., Zamponi, F. &amp; Bouchaud, J.-P. (2015). Tipping points in macroeconomic agent-based models. <i>Journal of Economic Dynamics and Control</i> 50, 29–61.</span> <a class="ext" href="https://arxiv.org/abs/1307.5319" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-ea"><a class="tag net" href="#network" data-node="ea">in network</a> <span class="reftext">Hommes, C. &amp; Poledna, S. (2023). A data-driven agent-based model of the euro area that forecasts crises out of sample. Tinbergen Institute Discussion Paper 23-013. (Title paraphrased.)</span> <a class="ext" href="https://ideas.repec.org/p/tin/wpaper/20230013.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-can"><a class="tag net" href="#network" data-node="can">in network</a> <span class="reftext">Hommes, C. et al. (2022/2024). CANVAS: a Canadian behavioral agent-based model. Bank of Canada SWP 2022-51; <i>Journal of Economic Dynamics and Control</i>.</span> <a class="ext" href="https://www.bankofcanada.ca/2022/12/staff-working-paper-2022-51/" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-hot"><a class="tag net" href="#network" data-node="hot">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Hötte, K. (2020). How to accelerate green technology diffusion? Directed technological change in the presence of coevolving absorptive capacity. <i>Energy Economics</i> 85, 104565.</span> <a class="ext" href="https://doi.org/10.1016/j.eneco.2019.104565" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-hot2"><a class="tag net" href="#network" data-node="hot2">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Hötte, K. (2020). The economics of transition pathways: a proposed taxonomy and a policy experiment. <i>Environmental Innovation and Societal Transitions</i> 36, 94–113; Hötte, K. (2021). Skill transferability and the stability of transition pathways. <i>Journal of Evolutionary Economics</i> 31(3), 959–993.</span> <a class="ext" href="https://doi.org/10.1007/s00191-020-00710-7" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dep"><a class="tag net" href="#network" data-node="dep">in network</a> <span class="reftext">Jaraiz, M. &amp; Pinacho, R. (2024). DEPLOYERS: an agent based modeling tool for multi country real world data. arXiv 2409.04876; Jaraiz, M. (2026), DEPLOYERS-FIGARO forecasting, arXiv 2603.12412.</span> <a class="ext" href="https://arxiv.org/abs/2603.12412" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-kimm"><a class="tag net" href="#network" data-node="kimm">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Kimmich, C., Weyerstraß, K., …, Miess, M. &amp; Poledna, S. (2025). Economic impact of labor productivity losses induced by heat stress: an agent-based macroeconomic approach. <i>Climatic Change</i> 178(3).</span> <a class="ext" href="https://doi.org/10.1007/s10584-025-03879-7" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-m0c"><a class="tag net" href="#network" data-node="m0c">in network</a> <span class="reftext">Knicker, M. et al. (2023). Post-COVID inflation &amp; the monetary policy dilemma: an agent-based scenario analysis. arXiv 2306.01284.</span> <a class="ext" href="https://econpapers.repec.org/paper/arxpapers/2306.01284.htm" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-krem"><a class="tag net" href="#network" data-node="krem">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Kremer, E., Reissl, S., Fierro, L. E., Emmerling, J., Lamperti, F. &amp; Roventini, A. (2025). Energy price shocks in the European Union: macroeconomic impacts, distributional effects and policy responses. <i>Energy Economics</i> 152, 108979.</span> <a class="ext" href="https://doi.org/10.1016/j.eneco.2025.108979" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-lack"><a class="tag net" href="#network" data-node="lack">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Lackner, T., Fierro, L. E. &amp; Mellacher, P. (2025). Opinion dynamics meet agent-based climate economics: an integrated analysis of carbon taxation. <i>Journal of Economic Behavior &amp; Organization</i> 229, 106816.</span> <a class="ext" href="https://doi.org/10.1016/j.jebo.2024.106816" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-lfin"><a class="tag net" href="#network" data-node="lfin">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Lamperti, F., Bosetti, V., Roventini, A. &amp; Tavoni, M. (2019). The public costs of climate-induced financial instability. <i>Nature Climate Change</i> 9(11), 829–833.</span> <a class="ext" href="https://doi.org/10.1038/s41558-019-0607-5" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dsk"><a class="tag net" href="#network" data-node="dsk">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Lamperti, F., Dosi, G., Napoletano, M., Roventini, A. &amp; Sapio, A. (2018). Faraway, so close: coupled climate and economic dynamics in an agent-based integrated assessment model. <i>Ecological Economics</i> 150, 315–339.</span> <a class="ext" href="https://ideas.repec.org/a/eee/ecolec/v150y2018icp315-339.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-lgrn"><a class="tag net" href="#network" data-node="lgrn">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Lamperti, F., Dosi, G., Napoletano, M., Roventini, A. &amp; Sapio, A. (2020). Climate change and green transitions in an agent-based integrated assessment model. <i>Technological Forecasting and Social Change</i> 153, 119806.</span> <a class="ext" href="https://doi.org/10.1016/j.techfore.2019.119806" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-abiam"><a class="tag net" href="#network" data-node="abiam">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Lamperti, F., Mandel, A., Napoletano, M., Sapio, A., Roventini, A., Balint, T. &amp; Khorenzhenko, I. (2019). Towards agent-based integrated assessment models: examples, challenges, and future developments. <i>Regional Environmental Change</i> 19(3), 747–762.</span> <a class="ext" href="https://doi.org/10.1007/s10113-018-1287-9" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-sur"><a class="tag net" href="#network" data-node="sur">in network</a> <span class="reftext">Lamperti, F., Roventini, A. &amp; Sani, A. (2018). Agent-based model calibration using machine learning surrogates. <i>Journal of Economic Dynamics and Control</i> 90, 366–389.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:dyncon:v:90:y:2018:i:c:p:366-389" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-llm"><a class="tag net" href="#network" data-node="llm">in network</a> <span class="reftext">Li, N. et al. (2024). EconAgent: large language model-empowered agents for simulating macroeconomic activities. ACL 2024.</span> <a class="ext" href="https://aclanthology.org/2024.acl-long.829" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-mazz"><a class="tag net" href="#network" data-node="mazz">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Mazzocchetti, A., Raberto, M., Teglio, A. &amp; Cincotti, S. (2018). Securitization and business cycle: an agent-based perspective. <i>Industrial and Corporate Change</i> 27(6), 1091–1121.</span> <a class="ext" href="https://doi.org/10.1093/icc/dty042" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-fra"><a class="tag net" href="#network" data-node="fra">in network</a> <span class="reftext">Minsky, H. P. (1986). <i>Stabilizing an Unstable Economy</i>. Yale University Press; Greenwald, B. &amp; Stiglitz, J. E. (1993). Financial market imperfections and business cycles. <i>Quarterly Journal of Economics</i> 108(1). (Placed at 1993 in the network.)</span></li>
+<li id="ref-eir"><a class="tag net" href="#network" data-node="eir">in network</a> <span class="reftext">Monasterolo, I. &amp; Raberto, M. (2018). The EIRIN flow-of-funds behavioural model of green fiscal policies and green sovereign bonds. <i>Ecological Economics</i> 144, 228–243.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:ecolec:v:144:y:2018:i:c:p:228-243" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-hmnb"><a class="tag net" href="#network" data-node="hmnb">in network</a> <span class="reftext">Mérő, B., Borsos, A., Hosszú, Z., Oláh, Z. &amp; Vágó, N. (2023). A high-resolution, data-driven agent-based model of the housing market. (MNB Working Paper 2022/7.)</span> <a class="ext" href="https://csh.ac.at/publication/a-high-resolution-data-driven-agent-based-model-of-the-housing-market/" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-nw"><a class="tag net" href="#network" data-node="nw">in network</a> <span class="reftext">Nelson, R. R. &amp; Winter, S. G. (1982). <i>An Evolutionary Theory of Economic Change</i>. Belknap Press of Harvard University Press.</span></li>
+<li id="ref-nied21"><a class="tag net" href="#network" data-node="nied21">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Nieddu, M., Bertani, F. &amp; Ponta, L. (2021). The sustainability transition and the digital transformation: two challenges for agent-based macroeconomic models. <i>Review of Evolutionary Political Economy</i> 3(1), 193–226.</span> <a class="ext" href="https://doi.org/10.1007/s43253-021-00060-5" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-nied24"><a class="tag net" href="#network" data-node="nied24">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Nieddu, M., Raberto, M., Ponta, L., Teglio, A. &amp; Cincotti, S. (2024). Evaluating policy mix strategies for the energy transition using an agent-based macroeconomic model. <i>Energy Policy</i> 193, 114276.</span> <a class="ext" href="https://doi.org/10.1016/j.enpol.2024.114276" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-orc"><a class="tag net" href="#network" data-node="orc">in network</a> <span class="reftext">Orcutt, G. H. (1957). A new type of socio-economic system. <i>Review of Economics and Statistics</i> 39(2), 116–123.</span> <a class="ext" href="https://doi.org/10.2307/1928528" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-pic"><a class="tag net" href="#network" data-node="pic">in network</a> <span class="reftext">Pichler, A., Pangallo, M., del Rio-Chanona, R. M., Lafond, F. &amp; Farmer, J. D. (2022). Forecasting the propagation of pandemic shocks with a dynamic input-output model. <i>Journal of Economic Dynamics and Control</i>.</span> <a class="ext" href="https://arxiv.org/abs/2102.09608" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-pol"><a class="tag net" href="#network" data-node="pol">in network</a> <span class="reftext">Poledna, S., Miess, M. G., Hommes, C. &amp; Rabitsch, K. (2023). Economic forecasting with an agent-based model. <i>European Economic Review</i>.</span> <a class="ext" href="https://irihs.ihs.ac.at/id/eprint/5299/" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-enr"><a class="tag net" href="#network" data-node="enr">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Ponta, L., Raberto, M., Teglio, A. &amp; Cincotti, S. (2018). Feed-in tariffs and the energy transition in the Eurace model. <i>Ecological Economics</i> 145, 274–300. (Title paraphrased.)</span> <a class="ext" href="https://ideas.repec.org/a/eee/ecolec/v145y2018icp274-300.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-pops"><a class="tag net" href="#network" data-node="pops">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Popoyan, L. &amp; Sapio, A. (2025). Prevention first vs. cap-and-trade policies in an agent-based integrated assessment model with GHG emissions permits. <i>Journal of Evolutionary Economics</i> 35(2), 309–354.</span> <a class="ext" href="https://doi.org/10.1007/s00191-025-00896-8" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-pop"><a class="tag net" href="#network" data-node="pop">in network</a> <span class="reftext">Popoyan, L., Napoletano, M. &amp; Roventini, A. (2017). Taming macroeconomic instability: monetary and macro-prudential policy interactions in an agent-based model. <i>Journal of Economic Behavior &amp; Organization</i> 134, 117–140.</span> <a class="ext" href="https://econpapers.repec.org/RePEc:eee:jeborg:v:134:y:2017:i:c:p:117-140" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dif"><a class="tag net" href="#network" data-node="dif">in network</a> <span class="reftext">Quera-Bofarull, A. et al. (2023). Bayesian calibration of differentiable agent-based models. arXiv 2305.15340; (2025) Automatic differentiation of agent-based models, arXiv 2509.03303.</span> <a class="ext" href="https://arxiv.org/abs/2305.15340" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-gcr"><a class="tag net" href="#network" data-node="gcr">in network</a> <span class="reftext">Raberto, M., Ozel, B., Ponta, L., Teglio, A. &amp; Cincotti, S. (2019). From financial instability to green finance: the role of banking and credit market regulation in the Eurace model. <i>Journal of Evolutionary Economics</i>.</span> <a class="ext" href="https://link.springer.com/doi/10.1007/s00191-018-0568-2" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-rava"><a class="tag net" href="#network" data-node="rava">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Ravaioli, G., Lamperti, F., Roventini, A. &amp; Domingos, T. (2025). Tackling emissions and inequality: policy insights from an agent-based model. <i>Journal of Economic Behavior &amp; Organization</i> 237, 107188.</span> <a class="ext" href="https://doi.org/10.1016/j.jebo.2025.107188" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-dsksfc"><a class="tag net" href="#network" data-node="dsksfc">in network</a> <span class="reftext">Reissl, S., Lamperti, F., Roventini, A. et al. (2025). The DSK stock-flow consistent agent-based integrated assessment model. <i>Ecological Economics</i> 236.</span> <a class="ext" href="https://ideas.repec.org/a/eee/ecolec/v236y2025ics0921800925001247.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-rsw"><a class="tag net" href="#network" data-node="rsw">in network</a> <span class="reftext">Rengs, B. &amp; Wäckerle, M. (2014). A computational agent-based simulation of an artificial monetary union for dynamic comparative institutional analysis. IEEE CIFEr 2014. (Root of the Rengs/Scholz-Wäckerle lineage; reference as given in Rengs et al. 2015, WWWforEurope WP 83.)</span> <a class="ext" href="https://www.wifo.ac.at/bibliothek/archiv/36247/WWWforEurope_WP_083.pdf" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-rengs"><a class="tag net" href="#network" data-node="rengs">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Rengs, B., Scholz-Wäckerle, M. &amp; van den Bergh, J. (2020). Evolutionary macroeconomic assessment of employment and innovation impacts of climate policy packages. <i>Journal of Economic Behavior &amp; Organization</i> 169, 332–368.</span> <a class="ext" href="https://doi.org/10.1016/j.jebo.2019.11.025" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-rizz"><a class="tag net" href="#network" data-node="rizz">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Rizzati, M. C. P., Ciola, E., Turco, E., Bazzana, D. &amp; Vergalli, S. (2025). Beyond green preferences: demand-side and supply-side drivers in the low-carbon transition. <i>Environmental and Resource Economics</i> 88(5), 1239–1295.</span> <a class="ext" href="https://doi.org/10.1007/s10640-025-00965-3" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-safa"><a class="tag net" href="#network" data-node="safa">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Safarzynska, K., Di Domenico, L. &amp; Raberto, M. (2023). The circular economy mitigates the material rebound due to investments in renewable energy. <i>Journal of Cleaner Production</i> 402, 136753; and (2023) The leakage effect may undermine the circular economy efforts. <i>Scientific Reports</i> 13.</span> <a class="ext" href="https://doi.org/10.1038/s41598-023-44004-x" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-sun"><a class="tag net" href="#network" data-node="sun">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Sun, Y. &amp; Chen, Y. (2018). On the mechanism of phase transitions in a minimal agent-based macroeconomic model. <i>Physica A</i> 506, 613–624.</span> <a class="ext" href="https://doi.org/10.1016/j.physa.2018.04.019" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-tesf"><span class="reftext">Tesfatsion, L. &amp; Judd, K. L. (eds.) (2006). <i>Handbook of Computational Economics</i> vol. 2: Agent-Based Computational Economics. North-Holland.</span></li>
+<li id="ref-tone"><a class="tag net" href="#network" data-node="tone">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Tonelli, F., Fadiran, G., Raberto, M. &amp; Cincotti, S. (2016). Approaching industrial sustainability investments in resource efficiency through agent-based simulation. In <i>Service Orientation in Holonic and Multi-Agent Manufacturing</i>, 145–155. Springer.</span> <a class="ext" href="https://doi.org/10.1007/978-3-319-30337-6_14" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-turco"><a class="tag net" href="#network" data-node="turco">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Turco, E., Bazzana, D., Rizzati, M., Ciola, E. &amp; Vergalli, S. (2023). Energy price shocks and stabilization policies in the MATRIX model. <i>Energy Policy</i> 177, 113567.</span> <a class="ext" href="https://doi.org/10.1016/j.enpol.2023.113567" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-vdh"><a class="tag net" href="#network" data-node="vdh">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">van der Hoog, S. &amp; Deissenberg, C. (2011). Energy shocks and macroeconomic stabilization policies in an agent-based macro model. In <i>Computational Methods in Economic Dynamics</i>, 159–181. Springer.</span> <a class="ext" href="https://doi.org/10.1007/978-3-642-16943-4_8" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-grn"><a class="tag net" href="#network" data-node="grn">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Wieners, C., Lamperti, F., Dosi, G. &amp; Roventini, A. (2025). Policies for rapid decarbonization with steady economic transition and employment creation. <i>Nature Sustainability</i> 9, 117–129.</span> <a class="ext" href="https://doi.org/10.1038/s41893-025-01683-w" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-oecd"><a class="tag net" href="#network" data-node="oecd">in network</a> <span class="reftext">Wiese, S. et al. (2024). Forecasting macroeconomic dynamics using a calibrated data-driven agent-based model. arXiv 2409.18760. See also Glielmo, A. et al. (2025), BeforeIT.jl, <a href="https://arxiv.org/abs/2502.13267">arXiv 2502.13267</a>.</span> <a class="ext" href="https://arxiv.org/abs/2409.18760" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-win"><a class="tag net" href="#network" data-node="win">in network</a> <span class="reftext">Windrum, P., Fagiolo, G. &amp; Moneta, A. (2007). Empirical validation of agent-based models: alternatives and prospects. <i>Journal of Artificial Societies and Social Simulation</i> 10(2)8.</span> <a class="ext" href="https://www.jasss.org/10/2/8.html" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-ukc"><a class="tag net" href="#network" data-node="ukc">in network</a> <span class="reftext">Youngman, T. et al. (2026). A UK data-driven macro ABM for the Seventh Carbon Budget, recalibrated with simulation-based inference. arXiv 2602.15607. (Title paraphrased.)</span> <a class="ext" href="https://arxiv.org/abs/2602.15607" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+<li id="ref-zh22"><a class="tag net" href="#network" data-node="zh22">in network</a> <span class="tag bib">Scopus search</span> <span class="reftext">Zhang, Q., Wu, X. &amp; Chen, Y. (2022). Is economic crisis an opportunity for realizing the low-carbon transition? A simulation study on the interaction between economic cycle and energy regulation policy. <i>Energy Policy</i> 168, 113114. (Cites Mark-0 and DSK; base not named.)</span> <a class="ext" href="https://doi.org/10.1016/j.enpol.2022.113114" target="_blank" rel="noreferrer">Open paper&nbsp;↗</a></li>
+</ol>
+<div id="margin" aria-label="Margin references"></div>
+<a class="abm-back" href="#network">↑ Back to network</a>
+<div id="refpanel" role="dialog" aria-label="Reference"><button class="rp-close" aria-label="Close">×</button><div class="rp-body"></div><div class="rp-actions"></div></div>
+<script src="abm-landscape.js"></script>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/drganghe\.github\.io\/custom");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+Lasare Samartzidis ©
+<script>document.write(new Date().getFullYear())</script>
+</div>   
+    <div class="nav-footer-center">
+<p>Built on the <a href="https://github.com/drganghe/quarto-academic-website-template">Quarto Academic Website Template</a> adapted by <a href="http://drganghe.github.io">Dr.&nbsp;Gang He</a> · Redesigned in collaboration with <a href="https://claude.com/claude-code">Claude Code</a></p>
+</div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LSmantiz" target="_blank">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://bsky.app/profile/lsmantiz.bsky.social" target="_blank">
+<p><i class="fa-brands fa-bluesky" aria-label="bluesky"></i></p>
+</a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="../../posts.xml" target="_blank">
+      <i class="bi bi-rss" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

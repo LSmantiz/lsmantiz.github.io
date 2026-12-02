@@ -7,6 +7,8 @@ subtitle: "*Leveraging generative AI for teaching*"
 author: 
   - name: Lasare Samartzidis
 categories: [teaching, interactive, project]
+topics: [teaching]   # homepage matrix rows
+methods: [interactive-vis, llms]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: software

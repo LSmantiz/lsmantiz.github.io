@@ -6,6 +6,8 @@ author:
   - name: Lasare Samartzidis
 date: "2026-09-10"
 categories: [project, code]
+topics: [well-being]   # homepage matrix rows
+methods: [data-pipelines, machine-learning]   # homepage matrix columns
 image: "lineage.png"
 google-scholar: false
 fig-dpi: 72

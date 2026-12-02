@@ -1,0 +1,92 @@
+---
+pagetitle: "About"
+description-meta: "Lasare Samartzidis: economist working on complexity, regional development and sustainability with data science, ML and LLMs."
+image: "files/images/me.JPG"
+page-layout: custom
+toc: false
+page-navigation: false
+---
+
+::: {.about-page}
+
+::: {.about-side}
+![](files/images/me.JPG){.about-photo fig-alt="Portrait of Lasare Samartzidis"}
+
+::: {.about-links}
+[{{< fa brands bluesky >}} Bluesky](https://bsky.app/profile/lsmantiz.bsky.social){target="_blank"}
+[{{< ai orcid >}} ORCID](https://orcid.org/0000-0001-5685-8485){target="_blank"}
+[{{< ai google-scholar >}} Google Scholar](https://scholar.google.com/citations?user=yYTJkbcAAAAJ&hl=de&oi=sra){target="_blank"}
+[{{< fa brands github >}} GitHub](https://github.com/LSmantiz){target="_blank"}
+[CV (PDF)](files/cv.pdf)
+:::
+:::
+
+::: {.about-main}
+
+# About
+
+Hi, I’m Lasare — a researcher in Complexity and Ecological Economics with a PhD in Economics from TU Dresden. I have a passion for clear, meaningful, and reproducible insights. My research applies data science, visualization, machine learning, and large language models to economic questions, and I'm always interested in what new methods can add.
+
+I enjoy tackling complex questions with code, but what excites me most is making the results easy to understand and useful for others. Whether it’s through interactive dashboards, geospatial analysis, an insightful chart, or simply well documented code, I aim to create tools and visuals that speak to both technical and non-technical audiences.
+
+I work across R and Python, with SQL and dbt for data pipelines. I've built tested, version-controlled workflows where the reproducibility is enforced by the code rather than asserted in a README — most recently [rebuilding the data preparation behind one of my papers](posts/wellbeing-pipeline/index.qmd) as a pipeline that runs in CI on every commit.
+
+Beyond the technical side, I love sharing ideas, collaborating across disciplines, and presenting my work. I’ve spoken at 18 international and national conferences and workshops and worked with teams at Leibniz, WIG2, and Fraunhofer. These experiences have shown me how important clear communication and openness are in making research impactful. Have a look at my [research](posts.qmd) and drop me an [email](mailto:lasare@web.de). I'm always happy to collaborate.
+
+## Experience
+
+::: {.cv-row}
+[2020–2026]{.yr}
+
+**Leibniz Institute of Ecological Urban & Regional Development, Dresden**\
+Doctoral Researcher, 2020–2026\
+Scientific Coordinator – Leibniz Lab Systemic Sustainability, 2024–2026\
+Scientific Coordinator – Leibniz Research Network Earth & Societies, 2023–2024
+:::
+
+::: {.cv-row}
+[2022–2023]{.yr}
+
+**WIG2 – Scientific Institute for Health Economics and Health System Research, Leipzig**\
+Researcher
+:::
+
+::: {.cv-row}
+[2019–2021]{.yr}
+
+**Fraunhofer Center for International Management and Knowledge Economy IMW – Center for Economics of Materials (CEM), Halle (Saale)**\
+Researcher
+:::
+
+## Education
+
+::: {.cv-row}
+[2026]{.yr}
+
+**PhD, Economics, 2026**\
+TU Dresden & Leibniz Institute of Ecological Urban & Regional Development, Dresden
+:::
+
+::: {.cv-row}
+[2019]{.yr}
+
+**Master of Science, Economics**\
+Kiel University
+:::
+
+::: {.cv-row}
+[2017]{.yr}
+
+**Erasmus Semester**\
+Lisbon School of Economics & Management
+:::
+
+::: {.cv-row}
+[2014]{.yr}
+
+**Bachelor of Science, Business & Economics**\
+Friedrich Schiller University Jena
+:::
+
+:::
+:::
