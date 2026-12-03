@@ -175,8 +175,12 @@ https://badge.dimensions.ai/
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../posts.html"> 
+    <a class="nav-link" href="../../posts.html#category=paper"> 
 <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../posts.html#category=code"> 
+<span class="menu-text">Code</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../gallery.html"> 
@@ -237,6 +241,7 @@ https://badge.dimensions.ai/
 <p class="subtitle lead"><em>Under Review</em></p>
   <div class="quarto-categories">
     <div class="quarto-category">paper</div>
+    <div class="quarto-category">code</div>
   </div>
   </div>
 
@@ -385,7 +390,7 @@ Modelling</em>, accepted, January 1. <a href="https://doi.org/10.2139/ssrn.53492
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("^(?:http:|https:)\/\/drganghe\.github\.io\/custom");
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/lsmantiz\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

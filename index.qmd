@@ -22,8 +22,8 @@ listing:
 <canvas id="home-bg" aria-hidden="true"></canvas>
 <div id="home">
   <header class="intro">
-    <h1>Economic questions, worked through with data</h1>
-    <p>I research complexity, regional development and sustainability, using network analysis, machine learning and large language models.</p>
+    <h1>Regional economies as complex systems</h1>
+    <p>I'm a complexity & ecological economist working on regional development, production networks and sustainability, using network analysis, machine learning and LLMs.</p>
     <div class="cta"><a href="gallery.html">See the data vis gallery</a><a href="about.html">About me</a></div>
   </header>
 

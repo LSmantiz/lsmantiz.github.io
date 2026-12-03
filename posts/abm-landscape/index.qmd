@@ -7,8 +7,8 @@ author:
   - name: Lasare Samartzidis
 date: "2026-12-01"
 categories: [project, interactive]
-topics: [complexity, sustainability]   # homepage matrix rows
-methods: [agent-based-models, llms, interactive-vis]   # homepage matrix columns
+topics: [sustainability]   # homepage matrix rows
+methods: [agent-based-models, llms]   # homepage matrix columns
 image: "overview.png"
 toc: false   # the right margin holds the reference notes
 css: abm-landscape.css

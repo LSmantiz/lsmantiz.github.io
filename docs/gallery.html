@@ -174,8 +174,12 @@ https://badge.dimensions.ai/
 <span class="menu-text">About</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./posts.html"> 
+    <a class="nav-link" href="./posts.html#category=paper"> 
 <span class="menu-text">Research</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./posts.html#category=code"> 
+<span class="menu-text">Code</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./gallery.html" aria-current="page"> 
@@ -245,9 +249,9 @@ https://badge.dimensions.ai/
 </header>
 
 
-<p>Each figure links to the research post it comes from.</p>
+<p>Each figure links to the research post it comes from. Cards marked <strong>Interactive</strong> open visualisations you can explore in the browser.</p>
 <div class="grid">
-<div class="g-col-12 g-col-md-6 gallery-card">
+<div class="g-col-12 g-col-md-6 gallery-card interactive">
 <p><a href="./posts/abm-landscape/index.html"><img src="posts/abm-landscape/overview.png" class="img-fluid"></a></p>
 <p><a href="./posts/abm-landscape/index.html" class="gallery-caption"><strong>Mapping macroeconomic agent-based models</strong><br> An interactive family network of 84 works, from 1950s microsimulation to data-driven central-bank models.</a></p>
 </div>
@@ -271,7 +275,7 @@ https://badge.dimensions.ai/
 <p><a href="./posts/wellbeing-ml/index.html"><img src="posts/wellbeing-ml/overview.png" class="img-fluid"></a></p>
 <p><a href="./posts/wellbeing-ml/index.html" class="gallery-caption"><strong>Predicting regional well-being with interpretable ML</strong><br> Random forests + ALE plots reveal non-linear drivers of subjective well-being across 388 OECD regions.</a></p>
 </div>
-<div class="g-col-12 g-col-md-6 gallery-card">
+<div class="g-col-12 g-col-md-6 gallery-card interactive">
 <p><a href="./posts/econ-interactive-tool/index.html"><img src="posts/econ-interactive-tool/overview.png" class="img-fluid"></a></p>
 <p><a href="./posts/econ-interactive-tool/index.html" class="gallery-caption"><strong>Interactive teaching tool: Efficiency wages, markets &amp; tax incidence</strong><br> A self-contained interactive economics visualization (vanilla JS + canvas), built with generative AI for introductory economics teaching — explore the model with sliders, no installation needed.</a></p>
 </div>
@@ -280,6 +284,22 @@ https://badge.dimensions.ai/
 .gallery-card {
   text-align: center;
   margin-bottom: 1.5rem;
+  position: relative;
+}
+.gallery-card.interactive::before {
+  content: "Interactive";
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  z-index: 1;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #fff;
+  background: var(--link, var(--pri, #2780e3));
+  pointer-events: none;
 }
 .gallery-card img {
   width: 100%;
@@ -383,7 +403,7 @@ https://badge.dimensions.ai/
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("^(?:http:|https:)\/\/drganghe\.github\.io\/custom");
+        var filterRegex = new RegExp("^(?:http:|https:)\/\/lsmantiz\.github\.io");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

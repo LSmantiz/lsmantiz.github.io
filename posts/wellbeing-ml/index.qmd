@@ -6,8 +6,8 @@ subtitle: "*Social Indicators Research*"
 author: 
   - name: Lasare Samartzidis
 date: "2025-06-17"
-categories: [paper]
-topics: [well-being, complexity]   # homepage matrix rows
+categories: [paper, code]
+topics: [well-being]   # homepage matrix rows
 methods: [machine-learning]   # homepage matrix columns
 image: "overview.png"
 bibliography: references.bib

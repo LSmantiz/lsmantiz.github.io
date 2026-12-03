@@ -8,7 +8,7 @@ author:
   - name: Reo van Eynde
 date: "2025-10-08"
 categories: [paper]
-topics: [sustainability, complexity]   # homepage matrix rows
+topics: [sustainability]   # homepage matrix rows
 methods: [llms, agent-based-models, data-pipelines]   # homepage matrix columns
 image: "llm_workflow.png"
 citation:

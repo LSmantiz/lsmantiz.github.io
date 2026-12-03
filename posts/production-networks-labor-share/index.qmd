@@ -5,7 +5,9 @@ subtitle: "*Under Review*"
 author: 
   - name: Lasare Samartzidis
 date: "2025-08-08"
-categories: [paper]
+categories: [paper, code]
+topics: [production-networks, regional-development]   # homepage matrix rows
+methods: [network-analysis, econometrics]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: article-journal

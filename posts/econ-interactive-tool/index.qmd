@@ -6,9 +6,9 @@ description-meta: "A self-contained interactive economics visualization (vanilla
 subtitle: "*Leveraging generative AI for teaching*"
 author: 
   - name: Lasare Samartzidis
-categories: [teaching, interactive, project]
+categories: [teaching, interactive, project, code]
 topics: [teaching]   # homepage matrix rows
-methods: [interactive-vis, llms]   # homepage matrix columns
+methods: [llms]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: software
@@ -26,6 +26,7 @@ specification through to the finished single-file application. It's a small,
 concrete example of the AI-assisted development workflow I use in my research.
 
 [**Open the tool full screen →**](einheit6_8_tool.html){.btn .btn-primary target="_blank"}
+[Code on GitHub](https://github.com/LSmantiz/teaching_data_vis_economics-){.btn .btn-outline-primary}
 
 <iframe src="einheit6_8_tool.html" width="100%" height="660"
         style="border:1px solid #d4c9a8; border-radius:6px;"></iframe>

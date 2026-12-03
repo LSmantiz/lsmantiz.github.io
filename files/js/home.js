@@ -4,7 +4,6 @@
 // using the ids below. Add a new row or column by adding it here.
 (() => {
   const TOPICS = [
-    ['complexity', 'Complexity economics'],
     ['regional-development', 'Regional development'],
     ['production-networks', 'Production networks'],
     ['sustainability', 'Sustainability & post-growth'],
@@ -13,11 +12,11 @@
   ].map(([id, name]) => ({ id, name }));
   const METHODS = [
     ['network-analysis', 'Network analysis'],
+    ['econometrics', 'Econometrics'],
     ['machine-learning', 'Machine learning'],
     ['llms', 'LLMs'],
     ['agent-based-models', 'Agent-based models'],
-    ['data-pipelines', 'Data pipelines'],
-    ['interactive-vis', 'Interactive vis']
+    ['data-pipelines', 'Data pipelines']
   ].map(([id, name]) => ({ id, name }));
   const LATEST = 4;
 

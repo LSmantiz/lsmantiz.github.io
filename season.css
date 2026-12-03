@@ -150,7 +150,8 @@ figcaption, .figure-caption { color: var(--mut); font-size: 14px; }
 #home .cta a:first-child { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 #home .home-main { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; padding-block: 8px 40px; align-items: stretch; }
 #home .home-main > * { grid-column: auto; min-width: 0; }
-#home .mx { overflow-x: auto; }
+/* Padding gives hover-scaled edge cells and focus rings room, so they don't trigger a scrollbar; the negative margin keeps alignment. */
+#home .mx { overflow-x: auto; overflow-y: hidden; padding: 6px; margin: -6px; }
 #home .mxgrid { display: grid; grid-template-columns: minmax(9.5em, auto) repeat(var(--ncol, 6), minmax(44px, 1fr)); gap: 6px; min-width: 520px; }
 #home .ch { font-size: 13px; color: var(--mut); writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; align-self: end; padding-bottom: 6px; line-height: 1.2; max-height: 9em; transition: color .15s; }
 #home .rh { font-size: 14px; align-self: center; padding-right: 8px; line-height: 1.25; transition: color .15s; }

@@ -5,11 +5,11 @@ toc: false
 page-layout: full
 ---
 
-Each figure links to the research post it comes from.
+Each figure links to the research post it comes from. Cards marked **Interactive** open visualisations you can explore in the browser.
 
 ::: {.grid}
 
-::: {.g-col-12 .g-col-md-6 .gallery-card}
+::: {.g-col-12 .g-col-md-6 .gallery-card .interactive}
 [![](posts/abm-landscape/overview.png)](posts/abm-landscape/index.qmd)
 
 [**Mapping macroeconomic agent-based models**<br>
@@ -53,7 +53,7 @@ Random forests + ALE plots reveal non-linear drivers of subjective
 well-being across 388 OECD regions.](posts/wellbeing-ml/index.qmd){.gallery-caption}
 :::
 
-::: {.g-col-12 .g-col-md-6 .gallery-card}
+::: {.g-col-12 .g-col-md-6 .gallery-card .interactive}
 [![](posts/econ-interactive-tool/overview.png)](posts/econ-interactive-tool/index.qmd)
 
 [**Interactive teaching tool: Efficiency wages, markets & tax incidence**<br>
@@ -69,6 +69,22 @@ A self-contained interactive economics visualization (vanilla JS + canvas), buil
 .gallery-card {
   text-align: center;
   margin-bottom: 1.5rem;
+  position: relative;
+}
+.gallery-card.interactive::before {
+  content: "Interactive";
+  position: absolute;
+  top: .75rem;
+  left: .75rem;
+  z-index: 1;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #fff;
+  background: var(--link, var(--pri, #2780e3));
+  pointer-events: none;
 }
 .gallery-card img {
   width: 100%;

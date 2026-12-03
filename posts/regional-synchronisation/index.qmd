@@ -5,9 +5,9 @@ subtitle: "*Spatial Economic Analysis*"
 author: 
   - name: Lasare Samartzidis
 date: "2025-08-08"
-categories: [paper]
-topics: [regional-development, production-networks, complexity]   # homepage matrix rows
-methods: [network-analysis]   # homepage matrix columns
+categories: [paper, code]
+topics: [regional-development, production-networks]   # homepage matrix rows
+methods: [network-analysis, econometrics]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: article-journal
