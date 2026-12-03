@@ -63,7 +63,7 @@ Researcher
 ::: {.cv-row}
 [2026]{.yr}
 
-**PhD, Economics, 2026**\
+**PhD, Economics**\
 TU Dresden & Leibniz Institute of Ecological Urban & Regional Development, Dresden
 :::
 

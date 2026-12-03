@@ -6,8 +6,6 @@ author:
   - name: Lasare Samartzidis
 date: "2025-08-08"
 categories: [paper]
-topics: [production-networks, regional-development]   # homepage matrix rows
-methods: [network-analysis]   # homepage matrix columns
 image: "overview.png"
 citation:
   type: article-journal
