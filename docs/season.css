@@ -224,8 +224,10 @@ figcaption, .figure-caption { color: var(--mut); font-size: 14px; }
   #home .thumbs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cv-row { grid-template-columns: 1fr; gap: 2px; }
   #home .glass { padding: 12px; }
-  #home .mxgrid { min-width: 0; grid-template-columns: minmax(6.5em, auto) repeat(var(--ncol, 6), minmax(0, 1fr)); gap: 4px; }
-  #home .rh { font-size: 12.5px; padding-right: 4px; }
+  /* Phones: each row label gets its own line above its cells, so the cells use the full width. */
+  #home .mxgrid { min-width: 0; grid-template-columns: repeat(var(--ncol, 6), minmax(0, 1fr)); gap: 5px; }
+  #home .mxgrid > span:first-child { display: none; }
+  #home .rh { grid-column: 1 / -1; font-size: 13px; padding: 8px 0 0; }
   #home .ch { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { #home * { transition: none !important; } }
